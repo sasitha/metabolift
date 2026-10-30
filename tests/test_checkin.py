@@ -133,6 +133,13 @@ class TestCLI(unittest.TestCase):
             self.assertEqual(e["waist_cm"], 86.4)
             self.assertEqual(e["fasting_glucose_mmol"], 5.5)
 
+    def test_markdown_skips_missing_metrics(self):
+        t = checkin.trends([entry(0, weight_kg=80, sleep_h=6)], goal="cut")
+        md = checkin.trends_markdown(t)
+        self.assertIn("sleep 6.0 h", md)
+        self.assertNotIn("None", md)
+        self.assertIn("not enough data", md)
+
     def test_empty_log(self):
         with tempfile.TemporaryDirectory() as tmp:
             code, out, _ = run_cli(checkin.main, ["--log", str(Path(tmp) / "none.md"), "trends"])

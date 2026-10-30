@@ -249,9 +249,13 @@ def trends_markdown(t: Dict[str, Any]) -> str:
         out.append(f"{key}: {lab['value']} on {lab['date']} ({lab['status'].replace('_', ' ')} {lab['reference']})"
                    + (f" {lab['action']}" if "action" in lab else ""))
     wb = t["wellbeing"]
-    out.append(f"Averages: sleep {wb['sleep_h']} h, energy {wb['energy']}/5, stress {wb['stress']}/5"
-               + (" | sleep below 7 h" if wb["sleep_short"] else "")
-               + (" | stress high" if wb["stress_high"] else ""))
+    parts = [label.format(wb[key]) for key, label in
+             (("sleep_h", "sleep {} h"), ("energy", "energy {}/5"), ("stress", "stress {}/5"))
+             if wb[key] is not None]
+    if parts:
+        out.append("Averages: " + ", ".join(parts)
+                   + (" | sleep below 7 h" if wb["sleep_short"] else "")
+                   + (" | stress high" if wb["stress_high"] else ""))
     return "\n".join(out)
 
 
