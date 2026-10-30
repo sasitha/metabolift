@@ -1,0 +1,1776 @@
+{
+  "schema_version": 1,
+  "about": "metabolift starter recipe library. Macros are per serving and approximate (estimated from standard food-composition values); ingredient quantities are for the whole recipe. Carbs include fibre; kcal counts fibre at ~2 kcal/g. Regenerate recipe-library.md with scripts/render_recipes.py after editing.",
+  "recipes": [
+    {
+      "id": "overnight-oats-berries",
+      "name": "Protein overnight oats with berries",
+      "cuisine": "western",
+      "meal": [
+        "breakfast"
+      ],
+      "diet": "vegetarian",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "batch": true,
+      "serves": 5,
+      "prep_min": 10,
+      "cook_min": 0,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "rolled oats",
+          "qty": 250,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "plain Greek yogurt, 0-2% fat",
+          "qty": 500,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "milk, semi-skimmed (or soy milk)",
+          "qty": 500,
+          "unit": "ml",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "chia seeds",
+          "qty": 50,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "whey protein",
+          "qty": 75,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "mixed berries, frozen",
+          "qty": 400,
+          "unit": "g",
+          "section": "frozen"
+        },
+        {
+          "item": "ground cinnamon",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "condiments"
+        }
+      ],
+      "steps": [
+        "Whisk yogurt, milk, whey and cinnamon until smooth.",
+        "Stir in oats and chia.",
+        "Divide into 5 jars, top each with 80 g berries.",
+        "Refrigerate overnight; keeps 4 days."
+      ],
+      "macros": {
+        "protein": 34,
+        "carbs": 52,
+        "fat": 9,
+        "sat_fat": 3,
+        "fibre": 10,
+        "kcal": 405
+      },
+      "notes": "Oats + chia + berries give soluble fibre that blunts the glucose rise. Use certified gluten-free oats if needed. Vegan: soy yogurt, soy milk, pea protein."
+    },
+    {
+      "id": "egg-veg-muffins",
+      "name": "Spinach, pepper and feta egg muffins",
+      "cuisine": "western",
+      "meal": [
+        "breakfast",
+        "snack"
+      ],
+      "diet": "vegetarian",
+      "allergens": [
+        "egg",
+        "dairy"
+      ],
+      "batch": true,
+      "serves": 6,
+      "prep_min": 15,
+      "cook_min": 22,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "eggs",
+          "qty": 10,
+          "unit": "pc",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "liquid egg whites",
+          "qty": 250,
+          "unit": "ml",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "baby spinach",
+          "qty": 150,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "red bell peppers",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "spring onions",
+          "qty": 4,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "feta",
+          "qty": 80,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "black pepper, chilli flakes",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "condiments"
+        }
+      ],
+      "steps": [
+        "Heat oven to 180 C / 350 F; oil a 12-hole muffin tin.",
+        "Wilt and squeeze the spinach; dice peppers and onions.",
+        "Whisk eggs and whites, season, stir in veg and crumbled feta.",
+        "Fill 12 holes; bake 20-22 min until set.",
+        "Cool; refrigerate up to 4 days or freeze 2 months. Serving = 2 muffins."
+      ],
+      "macros": {
+        "protein": 18,
+        "carbs": 5,
+        "fat": 11,
+        "sat_fat": 4.5,
+        "fibre": 2,
+        "kcal": 187
+      },
+      "notes": "Pair with a slice of wholegrain toast or fruit for a fuller breakfast. Reheat 40 s in the microwave."
+    },
+    {
+      "id": "tofu-scramble-toast",
+      "name": "Turmeric tofu scramble on wholegrain toast",
+      "cuisine": "western",
+      "meal": [
+        "breakfast",
+        "lunch"
+      ],
+      "diet": "vegan",
+      "allergens": [
+        "soy",
+        "gluten"
+      ],
+      "batch": false,
+      "serves": 2,
+      "prep_min": 5,
+      "cook_min": 10,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "firm tofu",
+          "qty": 400,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "baby spinach",
+          "qty": 100,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "cherry tomatoes",
+          "qty": 200,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "nutritional yeast",
+          "qty": 10,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "ground turmeric",
+          "qty": 0.5,
+          "unit": "tsp",
+          "section": "condiments"
+        },
+        {
+          "item": "extra-virgin olive oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "wholegrain sourdough bread",
+          "qty": 4,
+          "unit": "slice",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Crumble tofu by hand.",
+        "Fry in olive oil 4 min with turmeric, pepper and a pinch of salt.",
+        "Add halved tomatoes and spinach; cook until wilted.",
+        "Stir in nutritional yeast; serve on toast."
+      ],
+      "macros": {
+        "protein": 42,
+        "carbs": 45,
+        "fat": 25,
+        "sat_fat": 3.8,
+        "fibre": 10,
+        "kcal": 553
+      },
+      "notes": "Black salt (kala namak) gives an eggy flavour. Gluten-free: swap toast for 150 g roasted sweet potato."
+    },
+    {
+      "id": "besan-chilla-raita",
+      "name": "Besan chilla with yogurt raita",
+      "cuisine": "south-asian",
+      "meal": [
+        "breakfast",
+        "lunch"
+      ],
+      "diet": "vegetarian",
+      "allergens": [
+        "dairy"
+      ],
+      "batch": false,
+      "serves": 2,
+      "prep_min": 10,
+      "cook_min": 15,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "chickpea flour (besan)",
+          "qty": 120,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "plain Greek yogurt, 0-2% fat",
+          "qty": 200,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "red onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "tomato",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "green chilli",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "fresh coriander",
+          "qty": 1,
+          "unit": "bunch",
+          "section": "produce"
+        },
+        {
+          "item": "cucumber",
+          "qty": 0.5,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "ajwain (carom) seeds, turmeric, cumin",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "condiments"
+        },
+        {
+          "item": "rapeseed or olive oil",
+          "qty": 2,
+          "unit": "tsp",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Whisk besan with ~180 ml water, turmeric, ajwain and salt to a pourable batter.",
+        "Stir in finely chopped onion, tomato, chilli and coriander.",
+        "Cook thin pancakes in a lightly oiled pan, 2 min per side.",
+        "Raita: grate cucumber into yogurt with toasted cumin and salt."
+      ],
+      "macros": {
+        "protein": 24,
+        "carbs": 42,
+        "fat": 8,
+        "sat_fat": 1.5,
+        "fibre": 7,
+        "kcal": 322
+      },
+      "notes": "Chickpea flour is low-GI and protein-rich. Add 50 g grated paneer to the batter for +9 g protein."
+    },
+    {
+      "id": "thai-basil-chicken",
+      "name": "Thai holy basil chicken (pad krapow) with brown rice",
+      "cuisine": "thai",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "fish",
+        "soy",
+        "gluten",
+        "shellfish"
+      ],
+      "batch": true,
+      "serves": 4,
+      "prep_min": 15,
+      "cook_min": 30,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "chicken thighs, skinless boneless",
+          "qty": 600,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "brown jasmine rice",
+          "qty": 240,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "green beans",
+          "qty": 300,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 6,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "bird's eye chillies",
+          "qty": 4,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "holy basil (or Thai basil)",
+          "qty": 2,
+          "unit": "bunch",
+          "section": "produce"
+        },
+        {
+          "item": "fish sauce",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "oyster sauce",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "dark soy sauce",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "condiments"
+        },
+        {
+          "item": "rapeseed oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Cook rice. Pound garlic and chillies to a rough paste.",
+        "Hand-chop the chicken into a coarse mince.",
+        "Fry the paste in hot oil 30 s, add chicken, cook on high until browned.",
+        "Add beans, fish sauce, oyster sauce and dark soy; cook 3 min.",
+        "Off the heat, fold in basil. Portion with rice."
+      ],
+      "macros": {
+        "protein": 35,
+        "carbs": 54,
+        "fat": 14,
+        "sat_fat": 3,
+        "fibre": 5,
+        "kcal": 472
+      },
+      "notes": "Use real fish sauce and holy basil (bai krapow) where you can find it. Thai basil is the next best; Italian basil isn't a substitute. Cooled-and-reheated rice has more resistant starch. Fried egg on top: +6 g protein."
+    },
+    {
+      "id": "miso-salmon-traybake",
+      "name": "Miso-glazed salmon traybake with sweet potato and broccoli",
+      "cuisine": "japanese",
+      "meal": [
+        "dinner"
+      ],
+      "diet": "pescatarian",
+      "allergens": [
+        "fish",
+        "soy",
+        "sesame"
+      ],
+      "batch": false,
+      "serves": 2,
+      "prep_min": 10,
+      "cook_min": 25,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "salmon fillets",
+          "qty": 260,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "sweet potato",
+          "qty": 400,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "broccoli",
+          "qty": 300,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "white (shiro) miso",
+          "qty": 1.5,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "mirin",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "rice vinegar",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "condiments"
+        },
+        {
+          "item": "sesame seeds",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "spring onions",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        }
+      ],
+      "steps": [
+        "Heat oven to 200 C / 400 F. Roast cubed sweet potato 10 min.",
+        "Mix miso, mirin and vinegar; brush over the salmon.",
+        "Add salmon and broccoli to the tray; roast 12-14 min.",
+        "Finish with sesame and spring onion."
+      ],
+      "macros": {
+        "protein": 32,
+        "carbs": 47,
+        "fat": 21,
+        "sat_fat": 3.5,
+        "fibre": 9,
+        "kcal": 487
+      },
+      "notes": "Oily fish twice a week supports heart health (AHA). Leave the skin on sweet potato for extra fibre."
+    },
+    {
+      "id": "chicken-tikka-bowls",
+      "name": "Chicken tikka bowls with kachumber and raita",
+      "cuisine": "south-asian",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "dairy"
+      ],
+      "batch": true,
+      "serves": 4,
+      "prep_min": 20,
+      "cook_min": 25,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "chicken breast",
+          "qty": 600,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "plain Greek yogurt, 0-2% fat",
+          "qty": 350,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "brown basmati rice",
+          "qty": 240,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "cucumber",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "tomatoes",
+          "qty": 3,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "red onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "lemon",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 4,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "fresh ginger",
+          "qty": 30,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "garam masala, Kashmiri chilli, cumin, turmeric",
+          "qty": 3,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "fresh mint and coriander",
+          "qty": 1,
+          "unit": "bunch",
+          "section": "produce"
+        }
+      ],
+      "steps": [
+        "Marinate chicken chunks in 150 g yogurt, grated garlic and ginger, spices, lemon and salt (30 min to overnight).",
+        "Grill or roast at 220 C / 425 F for 18-20 min until charred at the edges.",
+        "Cook rice. Dice cucumber, tomato and onion with lemon and salt for kachumber.",
+        "Raita: remaining yogurt with mint and a little grated cucumber.",
+        "Portion into 4 boxes."
+      ],
+      "macros": {
+        "protein": 44,
+        "carbs": 55,
+        "fat": 9,
+        "sat_fat": 2.5,
+        "fibre": 5,
+        "kcal": 467
+      },
+      "notes": "Kashmiri chilli gives colour without too much heat. Kasuri methi (dried fenugreek) adds a restaurant-style finish."
+    },
+    {
+      "id": "dal-tadka-spinach",
+      "name": "Spinach dal tadka with brown rice",
+      "cuisine": "south-asian",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "vegan",
+      "allergens": [
+        "mustard"
+      ],
+      "batch": true,
+      "serves": 4,
+      "prep_min": 10,
+      "cook_min": 35,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "split red lentils (masoor dal)",
+          "qty": 300,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "brown basmati rice",
+          "qty": 160,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "chopped tomatoes, tinned",
+          "qty": 400,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "baby spinach",
+          "qty": 200,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 4,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "fresh ginger",
+          "qty": 20,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "cumin seeds, mustard seeds, turmeric, dried chillies",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "rapeseed oil",
+          "qty": 1.5,
+          "unit": "tbsp",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Simmer rinsed lentils in 1 L water with turmeric 20 min until soft.",
+        "Fry onion, garlic and ginger; add tomatoes and cook down; stir into the dal with the spinach.",
+        "Tadka: heat oil, pop mustard and cumin seeds with dried chillies, pour over the dal.",
+        "Serve with rice (40 g dry per serving)."
+      ],
+      "macros": {
+        "protein": 24,
+        "carbs": 85,
+        "fat": 7,
+        "sat_fat": 0.8,
+        "fibre": 13.5,
+        "kcal": 472
+      },
+      "notes": "Legume carbs come with fibre and protein, which keeps the glucose rise gentle. Add 150 g Greek yogurt or a side of tofu to reach a higher protein target."
+    },
+    {
+      "id": "greek-chicken-quinoa-salad",
+      "name": "Lemon-herb chicken and quinoa salad with feta",
+      "cuisine": "mediterranean",
+      "meal": [
+        "lunch"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "dairy"
+      ],
+      "batch": true,
+      "serves": 4,
+      "prep_min": 20,
+      "cook_min": 20,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "chicken breast",
+          "qty": 600,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "quinoa",
+          "qty": 200,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "cucumber",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "cherry tomatoes",
+          "qty": 300,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "red onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "kalamata olives",
+          "qty": 60,
+          "unit": "g",
+          "section": "condiments"
+        },
+        {
+          "item": "feta",
+          "qty": 100,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "extra-virgin olive oil",
+          "qty": 3,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "lemons",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "dried oregano",
+          "qty": 2,
+          "unit": "tsp",
+          "section": "condiments"
+        }
+      ],
+      "steps": [
+        "Marinate chicken in 1 tbsp oil, lemon zest and juice, oregano, garlic and salt.",
+        "Cook quinoa; cool.",
+        "Grill or pan-fry chicken 5-6 min per side; rest and slice.",
+        "Toss quinoa, chopped veg and olives with the remaining oil and lemon; top with chicken and feta.",
+        "Keep the dressing separate if storing more than 2 days."
+      ],
+      "macros": {
+        "protein": 45,
+        "carbs": 37,
+        "fat": 20,
+        "sat_fat": 5,
+        "fibre": 5,
+        "kcal": 498
+      },
+      "notes": "Extra-virgin olive oil is the core of the Mediterranean pattern. Swap feta for chickpeas to cut saturated fat."
+    },
+    {
+      "id": "tuna-white-bean-salad",
+      "name": "Tuna, white bean and rocket salad",
+      "cuisine": "mediterranean",
+      "meal": [
+        "lunch"
+      ],
+      "diet": "pescatarian",
+      "allergens": [
+        "fish"
+      ],
+      "batch": false,
+      "serves": 2,
+      "prep_min": 10,
+      "cook_min": 0,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "tinned tuna in spring water",
+          "qty": 290,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "cannellini beans, tinned",
+          "qty": 400,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "cherry tomatoes",
+          "qty": 200,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "rocket (arugula)",
+          "qty": 80,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "red onion",
+          "qty": 0.5,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "capers",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "extra-virgin olive oil",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "lemon",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        }
+      ],
+      "steps": [
+        "Drain and rinse the beans; drain the tuna.",
+        "Thinly slice the onion and soak in lemon juice 5 min.",
+        "Toss everything with the oil, capers, salt and pepper."
+      ],
+      "macros": {
+        "protein": 35,
+        "carbs": 22,
+        "fat": 15,
+        "sat_fat": 2,
+        "fibre": 8,
+        "kcal": 347
+      },
+      "notes": "Rinsing tinned beans and capers removes much of the sodium. Pole-and-line tuna is a more sustainable choice."
+    },
+    {
+      "id": "turkey-black-bean-chili",
+      "name": "Smoky turkey and black bean chili",
+      "cuisine": "latin-american",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [],
+      "batch": true,
+      "serves": 6,
+      "prep_min": 15,
+      "cook_min": 45,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "lean turkey mince (<=5% fat)",
+          "qty": 750,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "black beans, tinned",
+          "qty": 800,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "chopped tomatoes, tinned",
+          "qty": 800,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "onions",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "bell peppers",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 4,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "chipotle in adobo",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "ground cumin, smoked paprika, oregano",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "rapeseed oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "limes",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "fresh coriander",
+          "qty": 1,
+          "unit": "bunch",
+          "section": "produce"
+        }
+      ],
+      "steps": [
+        "Brown turkey in the oil; set aside.",
+        "Soften onion, peppers and garlic; add spices and chipotle for 1 min.",
+        "Return turkey; add tomatoes and drained beans; simmer 30 min.",
+        "Finish with lime and coriander. Freezes well."
+      ],
+      "macros": {
+        "protein": 35,
+        "carbs": 30,
+        "fat": 9,
+        "sat_fat": 2,
+        "fibre": 10,
+        "kcal": 321
+      },
+      "notes": "Serve with 1/4 avocado or 40 g dry brown rice on higher-calorie days. Chipotle in adobo gives authentic smoky depth; ancho chilli powder works too."
+    },
+    {
+      "id": "beef-broccoli-stir-fry",
+      "name": "Cantonese beef and broccoli with brown rice",
+      "cuisine": "chinese",
+      "meal": [
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "soy",
+        "gluten",
+        "sesame",
+        "shellfish"
+      ],
+      "batch": false,
+      "serves": 3,
+      "prep_min": 20,
+      "cook_min": 15,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "lean beef flank or sirloin",
+          "qty": 450,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "broccoli",
+          "qty": 400,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "shiitake mushrooms",
+          "qty": 150,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "brown rice",
+          "qty": 180,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "garlic",
+          "qty": 3,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "fresh ginger",
+          "qty": 20,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "light soy sauce, reduced-salt",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "oyster sauce",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "Shaoxing wine",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "cornflour",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "toasted sesame oil",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "pantry"
+        },
+        {
+          "item": "peanut or rapeseed oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Slice beef thinly across the grain; velvet with 1 tsp cornflour, 1 tsp soy and Shaoxing for 15 min.",
+        "Cook rice. Blanch broccoli 1 min.",
+        "Sear beef in a very hot wok in batches; remove.",
+        "Stir-fry garlic, ginger and mushrooms; add broccoli, beef and the sauce (soy, oyster, remaining cornflour and 60 ml water).",
+        "Finish with sesame oil."
+      ],
+      "macros": {
+        "protein": 38,
+        "carbs": 55,
+        "fat": 14,
+        "sat_fat": 4.5,
+        "fibre": 6,
+        "kcal": 486
+      },
+      "notes": "A spoon of Chiu Chow chili oil at the table beats generic sriracha. Reduced-salt soy keeps the sodium in check."
+    },
+    {
+      "id": "bun-ga-noodle-salad",
+      "name": "Vietnamese lemongrass chicken noodle salad (bun ga)",
+      "cuisine": "vietnamese",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "fish",
+        "peanut"
+      ],
+      "batch": false,
+      "serves": 2,
+      "prep_min": 25,
+      "cook_min": 12,
+      "gi": "medium",
+      "ingredients": [
+        {
+          "item": "chicken breast",
+          "qty": 300,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "rice vermicelli",
+          "qty": 80,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "lemongrass",
+          "qty": 2,
+          "unit": "stalk",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 3,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "cucumber",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "carrot",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "lettuce",
+          "qty": 1,
+          "unit": "head",
+          "section": "produce"
+        },
+        {
+          "item": "mint, Thai basil, coriander",
+          "qty": 1,
+          "unit": "bunch",
+          "section": "produce"
+        },
+        {
+          "item": "fish sauce",
+          "qty": 3,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "limes",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "bird's eye chilli",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "roasted peanuts",
+          "qty": 20,
+          "unit": "g",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Marinate chicken in minced lemongrass, garlic and 1 tbsp fish sauce.",
+        "Nuoc cham: 2 tbsp fish sauce, lime juice, 1 tsp sugar, 4 tbsp water, garlic, chilli.",
+        "Cook noodles; rinse cold. Grill chicken 5-6 min per side.",
+        "Pile lots of lettuce, herbs, cucumber and carrot on the noodles; top with chicken, peanuts and nuoc cham."
+      ],
+      "macros": {
+        "protein": 40,
+        "carbs": 45,
+        "fat": 8,
+        "sat_fat": 1.5,
+        "fibre": 4,
+        "kcal": 404
+      },
+      "notes": "Vermicelli is medium-GI, so the large pile of herbs and veg plus the protein matter here. Keep the noodle portion at 40 g dry per person."
+    },
+    {
+      "id": "gochujang-tofu-bowls",
+      "name": "Gochujang tofu rice bowls with namul",
+      "cuisine": "korean",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "vegan",
+      "allergens": [
+        "soy",
+        "sesame",
+        "gluten"
+      ],
+      "batch": true,
+      "serves": 3,
+      "prep_min": 20,
+      "cook_min": 25,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "extra-firm tofu",
+          "qty": 600,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "brown rice",
+          "qty": 180,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "spinach",
+          "qty": 300,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "carrots",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "beansprouts",
+          "qty": 200,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "vegan kimchi",
+          "qty": 150,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "gochujang",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "toasted sesame oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "sesame seeds",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "rice vinegar",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "garlic",
+          "qty": 2,
+          "unit": "clove",
+          "section": "produce"
+        }
+      ],
+      "steps": [
+        "Press tofu, cube, and bake at 210 C / 410 F for 20 min.",
+        "Toss hot tofu in gochujang, vinegar and 1 tsp sesame oil.",
+        "Namul: blanch spinach and beansprouts separately; season each with garlic, salt and sesame oil. Julienne the carrots.",
+        "Portion rice, tofu, namul and kimchi; sprinkle sesame."
+      ],
+      "macros": {
+        "protein": 36,
+        "carbs": 62,
+        "fat": 20,
+        "sat_fat": 3,
+        "fibre": 7,
+        "kcal": 558
+      },
+      "notes": "Gochujang often contains wheat; check the label for gluten-free. Kimchi adds fermented flavour and some live cultures (stir it in cold)."
+    },
+    {
+      "id": "chickpea-shakshuka",
+      "name": "Chickpea shakshuka with feta",
+      "cuisine": "middle-eastern",
+      "meal": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "diet": "vegetarian",
+      "allergens": [
+        "egg",
+        "dairy"
+      ],
+      "batch": false,
+      "serves": 2,
+      "prep_min": 10,
+      "cook_min": 25,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "eggs",
+          "qty": 6,
+          "unit": "pc",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "chickpeas, tinned",
+          "qty": 400,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "chopped tomatoes, tinned",
+          "qty": 400,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "red bell peppers",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 3,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "cumin, smoked paprika, harissa",
+          "qty": 1.5,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "extra-virgin olive oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "feta",
+          "qty": 40,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "flat-leaf parsley",
+          "qty": 1,
+          "unit": "bunch",
+          "section": "produce"
+        }
+      ],
+      "steps": [
+        "Soften onion and peppers in the oil 8 min; add garlic and spices.",
+        "Add tomatoes and drained chickpeas; simmer 10 min.",
+        "Make 6 wells, crack in the eggs, cover and cook 6-8 min.",
+        "Top with feta and parsley."
+      ],
+      "macros": {
+        "protein": 33.5,
+        "carbs": 37,
+        "fat": 26,
+        "sat_fat": 8.5,
+        "fibre": 12,
+        "kcal": 492
+      },
+      "notes": "Rose harissa or Aleppo pepper are worth seeking out. Drop the feta to bring saturated fat under 6 g."
+    },
+    {
+      "id": "lentil-beef-bolognese",
+      "name": "Beef and lentil bolognese with wholewheat pasta",
+      "cuisine": "mediterranean",
+      "meal": [
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "celery"
+      ],
+      "batch": true,
+      "serves": 6,
+      "prep_min": 20,
+      "cook_min": 50,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "lean beef mince (<=5% fat)",
+          "qty": 500,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "dried green or brown lentils",
+          "qty": 200,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "passata",
+          "qty": 700,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "carrots",
+          "qty": 2,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "celery",
+          "qty": 2,
+          "unit": "stalk",
+          "section": "produce"
+        },
+        {
+          "item": "onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "mushrooms",
+          "qty": 250,
+          "unit": "g",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 3,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "extra-virgin olive oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        },
+        {
+          "item": "wholewheat pasta",
+          "qty": 450,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "dried oregano, bay leaves",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "condiments"
+        }
+      ],
+      "steps": [
+        "Soffritto: finely chop onion, carrot and celery; soften in the oil 10 min.",
+        "Add mince and chopped mushrooms; brown.",
+        "Add lentils, passata, herbs and 500 ml water; simmer 40 min.",
+        "Cook pasta (75 g dry per serving) al dente; al dente pasta has a lower GI than soft-cooked."
+      ],
+      "macros": {
+        "protein": 38.5,
+        "carbs": 83,
+        "fat": 8,
+        "sat_fat": 2.4,
+        "fibre": 13.7,
+        "kcal": 531
+      },
+      "notes": "Lentils stretch the beef and add fibre. Freeze the sauce in portions; cook pasta fresh."
+    },
+    {
+      "id": "chicken-shawarma-bowls",
+      "name": "Chicken shawarma bulgur bowls with garlic yogurt",
+      "cuisine": "middle-eastern",
+      "meal": [
+        "lunch",
+        "dinner"
+      ],
+      "diet": "omnivore",
+      "allergens": [
+        "dairy",
+        "gluten",
+        "sesame"
+      ],
+      "batch": true,
+      "serves": 4,
+      "prep_min": 20,
+      "cook_min": 30,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "chicken thighs, skinless boneless",
+          "qty": 600,
+          "unit": "g",
+          "section": "proteins"
+        },
+        {
+          "item": "bulgur wheat",
+          "qty": 200,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "plain Greek yogurt, 0-2% fat",
+          "qty": 200,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "hummus",
+          "qty": 120,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "cucumber",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "tomatoes",
+          "qty": 3,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "flat-leaf parsley",
+          "qty": 1,
+          "unit": "bunch",
+          "section": "produce"
+        },
+        {
+          "item": "red onion",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "garlic",
+          "qty": 3,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "lemon",
+          "qty": 1,
+          "unit": "pc",
+          "section": "produce"
+        },
+        {
+          "item": "shawarma spice (cumin, coriander, paprika, cinnamon, allspice)",
+          "qty": 2,
+          "unit": "tbsp",
+          "section": "condiments"
+        },
+        {
+          "item": "extra-virgin olive oil",
+          "qty": 1,
+          "unit": "tbsp",
+          "section": "pantry"
+        }
+      ],
+      "steps": [
+        "Marinate chicken in oil, lemon, garlic and spice (1 h to overnight).",
+        "Roast at 220 C / 425 F for 25 min; rest, then slice.",
+        "Cover bulgur with boiling water, cover 15 min, fluff.",
+        "Chop a cucumber-tomato-parsley salad; stir garlic into yogurt.",
+        "Portion bulgur, chicken, salad, yogurt and hummus."
+      ],
+      "macros": {
+        "protein": 43,
+        "carbs": 50,
+        "fat": 18.5,
+        "sat_fat": 3.8,
+        "fibre": 10,
+        "kcal": 518
+      },
+      "notes": "Bulgur is a low-GI whole grain. Pickled turnips or sumac onions make it taste like the real thing."
+    },
+    {
+      "id": "post-workout-shake",
+      "name": "Post-workout berry protein shake",
+      "cuisine": "western",
+      "meal": [
+        "snack"
+      ],
+      "diet": "vegetarian",
+      "allergens": [
+        "dairy"
+      ],
+      "batch": false,
+      "serves": 1,
+      "prep_min": 3,
+      "cook_min": 0,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "whey protein",
+          "qty": 30,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "milk, semi-skimmed (or soy milk)",
+          "qty": 250,
+          "unit": "ml",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "mixed berries, frozen",
+          "qty": 100,
+          "unit": "g",
+          "section": "frozen"
+        }
+      ],
+      "steps": [
+        "Blend everything until smooth."
+      ],
+      "macros": {
+        "protein": 33,
+        "carbs": 24,
+        "fat": 5.5,
+        "sat_fat": 3,
+        "fibre": 3,
+        "kcal": 272
+      },
+      "notes": "Counts toward daily protein. Vegan: pea or soy protein with soy milk. Adding a banana makes it a higher-carb recovery shake."
+    },
+    {
+      "id": "greek-yogurt-walnut-pot",
+      "name": "Greek yogurt, walnut and berry pot",
+      "cuisine": "western",
+      "meal": [
+        "snack",
+        "breakfast"
+      ],
+      "diet": "vegetarian",
+      "allergens": [
+        "dairy",
+        "tree-nut"
+      ],
+      "batch": false,
+      "serves": 1,
+      "prep_min": 2,
+      "cook_min": 0,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "plain Greek yogurt, 0-2% fat",
+          "qty": 170,
+          "unit": "g",
+          "section": "dairy-eggs"
+        },
+        {
+          "item": "walnuts",
+          "qty": 15,
+          "unit": "g",
+          "section": "pantry"
+        },
+        {
+          "item": "mixed berries, frozen",
+          "qty": 50,
+          "unit": "g",
+          "section": "frozen"
+        },
+        {
+          "item": "ground cinnamon",
+          "qty": 0.5,
+          "unit": "tsp",
+          "section": "condiments"
+        }
+      ],
+      "steps": [
+        "Top yogurt with berries, broken walnuts and cinnamon."
+      ],
+      "macros": {
+        "protein": 19.5,
+        "carbs": 13,
+        "fat": 10,
+        "sat_fat": 1,
+        "fibre": 2.2,
+        "kcal": 216
+      },
+      "notes": "Walnuts provide plant omega-3 (ALA). Unsweetened yogurt keeps added sugar near zero."
+    },
+    {
+      "id": "chilli-garlic-edamame",
+      "name": "Chilli-garlic edamame",
+      "cuisine": "japanese",
+      "meal": [
+        "snack"
+      ],
+      "diet": "vegan",
+      "allergens": [
+        "soy",
+        "sesame"
+      ],
+      "batch": false,
+      "serves": 1,
+      "prep_min": 2,
+      "cook_min": 5,
+      "gi": "low",
+      "ingredients": [
+        {
+          "item": "shelled edamame, frozen",
+          "qty": 150,
+          "unit": "g",
+          "section": "frozen"
+        },
+        {
+          "item": "garlic",
+          "qty": 1,
+          "unit": "clove",
+          "section": "produce"
+        },
+        {
+          "item": "chilli flakes (or shichimi togarashi)",
+          "qty": 0.5,
+          "unit": "tsp",
+          "section": "condiments"
+        },
+        {
+          "item": "toasted sesame oil",
+          "qty": 1,
+          "unit": "tsp",
+          "section": "pantry"
+        },
+        {
+          "item": "flaky sea salt",
+          "qty": 1,
+          "unit": "pinch",
+          "section": "condiments"
+        }
+      ],
+      "steps": [
+        "Boil edamame 3-4 min; drain.",
+        "Toss with sesame oil, grated garlic, chilli and a small pinch of salt."
+      ],
+      "macros": {
+        "protein": 18,
+        "carbs": 14,
+        "fat": 12.5,
+        "sat_fat": 1.5,
+        "fibre": 8,
+        "kcal": 224
+      },
+      "notes": "A complete plant protein. Shichimi togarashi is the Japanese way to finish it."
+    }
+  ]
+}
