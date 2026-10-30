@@ -1,0 +1,65 @@
+{
+  "about": "Source for the generated evals/trigger-* cases. Edit here, then run: python3 tools/gen_trigger_evals.py",
+  "skills": {
+    "onboarding": [
+      "I want to get started with metabolift. Can you set me up?",
+      "onboard me please",
+      "Set up my fitness and nutrition profile",
+      "I'm new here: I want to build muscle and lower my diabetes risk. Where do I start?",
+      "Update my profile, I've moved to training 4 days a week now",
+      "Recalculate my calorie and protein targets, I've lost 5 kg since I set this up",
+      "Can you create a profile for me so the meal plans fit my goals?",
+      "I'd like to change my goal from cutting to a lean bulk in my metabolift profile",
+      "Set me up: 41, female, desk job, want to get stronger and have more energy",
+      "Start the metabolift onboarding interview"
+    ],
+    "meal-planner": [
+      "Make me a meal plan for this week",
+      "What should I eat this week to hit my protein target?",
+      "I need a grocery list for Sunday meal prep",
+      "Give me 5 days of high-protein lunches I can batch cook",
+      "Can you plan my meals for the week, I'm vegetarian",
+      "Give me a few blood-sugar-friendly dinner recipes with Thai flavours",
+      "Plan 3 days of meals around 2,200 kcal with plenty of fibre",
+      "Just give me a shopping list for next week's meals",
+      "I keep missing my protein. Can you build me a week of meals that fixes that?",
+      "Weekly meal prep plan with recipes please, no pork"
+    ],
+    "strength-program": [
+      "Write me a workout plan",
+      "I have dumbbells at home and 3 days a week. What program should I follow?",
+      "Design a 4-day upper/lower split for me",
+      "My bench press has stalled for weeks. How should I change my training?",
+      "Give me a beginner strength routine I can do with bodyweight only",
+      "How should I fit cardio into my lifting week for heart health?",
+      "I sit at a desk all day. Can you give me a training plan with some movement breaks?",
+      "Build me a push/pull/legs program for the gym",
+      "I have 30 minutes, 3 times a week. What's the best routine?",
+      "Create a strength program that works around my bad knee"
+    ],
+    "progress-checkin": [
+      "Weekly check-in: 81.2 kg, waist 84 cm, squat 80x5, slept about 6.5 hours",
+      "Log my progress for this week",
+      "My weight hasn't moved in 3 weeks. Should I change my calories?",
+      "Time for my check-in",
+      "Here are this week's numbers: bench 60x8, deadlift 100x5, energy 3/5, stress 4/5",
+      "Can you review my progress and adjust my plan?",
+      "My fasting glucose was 5.4 this morning, log it with my weekly check-in",
+      "My squat has stalled for two sessions. What do I do?",
+      "Weekly review please: weight down 0.3 kg, feeling tired, work has been crazy",
+      "Record today's weigh-in, 168 lb, and tell me how I'm trending"
+    ]
+  },
+  "negative": [
+    "Write a Python function that reverses a linked list",
+    "What's the capital of Australia?",
+    "Help me write a cover letter for a software engineering job",
+    "Explain how TCP handshakes work",
+    "Summarise the plot of Pride and Prejudice",
+    "What's a good name for a golden retriever puppy?",
+    "Convert this SQL query to use a LEFT JOIN instead of a subquery",
+    "Plan a 3-day itinerary for Kyoto focused on temples and gardens",
+    "How do I set up a GitHub Actions workflow for a Node project?",
+    "Translate 'good morning, how are you?' into Spanish"
+  ]
+}
