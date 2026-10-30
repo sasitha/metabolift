@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_evals:
+        description: "Run plugin evals (uses the ANTHROPIC_API_KEY secret and costs money)"
+        type: boolean
+        default: false
+      max_cost_usd:
+        description: "Hard cost ceiling for the eval run"
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON syntax
+        run: |
+          for f in .claude-plugin/*.json skills/*/references/*.json tools/*.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "ok  $f"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: claude plugin validate --strict
+        run: claude plugin validate --strict .
+
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generated files are in sync
+        run: |
+          python scripts/render_recipes.py --check
+          python tools/gen_trigger_evals.py --check
+
+  evals:
+    name: Plugin evals
+    if: github.event_name == 'workflow_dispatch' && inputs.run_evals
+    needs: [validate, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Trigger evals (single arm)
+        run: |
+          claude plugin eval . --tag trigger --ablation none \
+            --trust-plugin --no-publish --threshold 0.8 \
+            --json results-trigger.json --max-cost-usd "${{ inputs.max_cost_usd }}"
+      - name: Behaviour and safety evals
+        if: always()
+        run: |
+          claude plugin eval . --tag behaviour --tag safety \
+            --trust-plugin --scaffold --no-publish --threshold 0.67 \
+            --allow-tools Write Edit "Bash(python3 *)" \
+            --json results-behaviour.json --max-cost-usd "${{ inputs.max_cost_usd }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: |
+            results-*.json
+            evals/results/
