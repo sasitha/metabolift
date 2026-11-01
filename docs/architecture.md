@@ -15,7 +15,7 @@
 ## Data flow
 
 1. **Onboarding** interviews the user, applies the safety screen, writes `profile.md`, and runs `targets.py --profile`.
-2. **Meal planner** reads the profile and targets, chooses recipes with `macros.py list`, writes `plans/<date>.json`, and runs `macros.py audit` (repeating until no day is flagged) and `macros.py grocery`.
+2. **Meal planner** reads the profile and targets, chooses recipes with `macros.py list`, and shows a draft menu that the user refines over a few rounds. Only once the user commits does it write `plans/<date>.json` and run `macros.py audit` (repeating until no day is flagged) and `macros.py grocery`, so no balancing or shopping list is built for a menu that's still changing.
 3. **Strength program** reads the profile and builds from `programming.md`, `exercise-library.md` and `cardio-and-desk.md`.
 4. **Progress check-in** appends to `log.md` with `checkin.py add`, reads `checkin.py trends`, and applies `adjustment-rules.md`.
 

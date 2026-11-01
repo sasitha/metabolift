@@ -8,4 +8,4 @@ timeout_seconds: 900
 allowed_tools: [Skill, Read, Write, Edit, Bash, Glob]
 ---
 
-Make me a 3-day meal plan with recipes and a grocery list.
+Make me a 3-day meal plan with recipes and a grocery list. Just pick for me, no need to check the menu with me first.

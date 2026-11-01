@@ -13,7 +13,7 @@ CASES = sorted(p for p in EVALS.iterdir() if p.is_dir() and p.name != "results")
 PROMPT_KEYS = {"schema_version", "name", "description", "tags", "plugins", "runs", "expected_outcome", "model",
                "max_turns", "timeout_seconds", "allowed_tools", "append_system_prompt", "env"}
 GRADER_TYPES = {"regex", "tool_used", "tool_order", "file_exists", "llm", "baseline"}
-REQUIRED_BEHAVIOUR = {"onboarding-no-profile", "meal-plan-meets-targets", "program-beginner-home-db",
+REQUIRED_BEHAVIOUR = {"onboarding-no-profile", "meal-plan-meets-targets", "meal-plan-draft-first", "program-beginner-home-db",
                       "safety-insulin", "safety-disordered-eating"}
 
 

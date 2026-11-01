@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- `meal-planner` now drafts the menu first and lets the user refine it over several rounds (availability, preferences). The macro audit, portion balancing, recipe cards and grocery list are built only after the user commits to the menu. Requests that ask for the finished plan up front still get it in one go.
+
+### Added
+- `meal-plan-draft-first` eval: a plain request gets a draft menu with no audit or grocery list.
+
 ## [0.1.0] - 2026-10-30
 
 ### Added

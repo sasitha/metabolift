@@ -65,7 +65,8 @@ Scale ingredients to the servings in the plan, not to the library's default. In 
 - Optionally suggest a **10-20 minute easy walk after meals** (especially the largest meal) as glucose-friendly. Frame it as an option, not a rule.
 - Training days: a protein- and carb-containing meal within a few hours either side of the session. Exact timing matters less than daily totals.
 
-## 10. Quality checklist (run before every reply)
+## 10. Quality checklist (run before the final, committed plan)
+Drafts only need the design rules (protein at every meal, low-GI carbs, vegetables, exclusions, eating window). Run the full list once the menu is committed.
 - [ ] Protein ≥ target minimum every day, and spread across meals (shake counted if included)
 - [ ] Calories within the audit range, or deviations explained; weekly average on target
 - [ ] Fibre ≥ target every day; ≥ 2 vegetable servings every day; legumes 3+ times/week

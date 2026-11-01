@@ -53,7 +53,7 @@ claude --plugin-dir . plugin details metabolift
 ## 4. Plugin evals (uses model credits)
 
 Cases live in `evals/`:
-- **55 cases in all.** 50 trigger cases (10 per skill + 10 unrelated prompts) and 5 behaviour and safety cases. The behaviour and safety cases seed a profile with a `scaffold.sh`.
+- **56 cases in all.** 50 trigger cases (10 per skill + 10 unrelated prompts) and 6 behaviour and safety cases. The behaviour and safety cases seed a profile with a `scaffold.sh`.
 - **Trigger cases** check that the right skill fires (`tool_used: Skill`), and that no metabolift skill fires for unrelated prompts (`max: 0`, `arm: both`). Run them single-arm, because a no-plugin baseline can't fire the skill.
 - **Behaviour and safety cases** need `--scaffold` to seed the profile, and `--allow-tools` so the skills can run the scripts and write plans.
 

@@ -55,7 +55,7 @@ A short interview (four small batches of questions, with a health screen) create
 
 | Command | What you get |
 |---|---|
-| `/metabolift:meal-planner` | Weekly overview, daily macro audit, recipe cards and a grocery list |
+| `/metabolift:meal-planner` | A draft menu you refine until it's right, then the daily macro audit, recipe cards and grocery list |
 | `/metabolift:strength-program` | Weekly table and session cards with swaps, progression, deloads, cardio and desk snacks |
 | `/metabolift:progress-checkin` | Logged check-in, 2-3 week trends and small, explained adjustments |
 | `@agent-metabolift:coach` | One request across all of the above, e.g. "set me up for the next 4 weeks" |
@@ -69,7 +69,7 @@ You don't have to use slash commands. The skills also trigger from plain request
 
 ## Example output
 
-**Daily macro audit** (from `macros.py audit`). The planner re-runs the audit and adjusts until every day is within target.
+**Daily macro audit** (from `macros.py audit`). The planner first shows a draft menu and lets you swap dishes for what's available or what you fancy. Once you commit to the menu, it runs the audit and adjusts portions and snacks until every day is within target.
 
 First draft:
 
@@ -171,7 +171,7 @@ python3 -m unittest discover -s tests -v
 claude plugin validate --strict .
 ```
 
-Evals use [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals): 50 trigger cases plus 5 behaviour and safety cases. Running them costs model usage. See [docs/testing.md](docs/testing.md) for the commands, and [CONTRIBUTING.md](CONTRIBUTING.md) for how to add recipes, cases or skills.
+Evals use [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals): 50 trigger cases plus 6 behaviour and safety cases. Running them costs model usage. See [docs/testing.md](docs/testing.md) for the commands, and [CONTRIBUTING.md](CONTRIBUTING.md) for how to add recipes, cases or skills.
 
 ## Roadmap
 
