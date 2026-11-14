@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - `meal-planner` now drafts the menu first and lets the user refine it over several rounds (availability, preferences). The macro audit, portion balancing, recipe cards and grocery list are built only after the user commits to the menu. Requests that ask for the finished plan up front still get it in one go.
 
 ### Added
+- `contract/`: the profile's wire format (JSON Schema) shared with the metabolift backend, the derived safety rules both sides apply (under 18, disordered eating, eating window, when numbers are withheld), and shared test cases.
+- `profile_io.to_wire()` / `from_wire()` to convert between the local profile and the backend format, and `safety_state()`.
+- `healthy` goal (treated like `maintain`), so profiles from the web app convert cleanly.
 - `meal-plan-draft-first` eval: a plain request gets a draft menu with no audit or grocery list.
 
 ## [0.1.0] - 2026-10-30

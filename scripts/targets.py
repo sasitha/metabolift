@@ -13,7 +13,7 @@ guidance instead; the message on stderr says why).
 Formulas (shown so a skill can explain them when the script can't run):
   BMR (Mifflin-St Jeor): 10*kg + 6.25*cm - 5*age + 5 (male) / -161 (female)
   TDEE = BMR * activity factor (1.2 / 1.375 / 1.55 / 1.725 / 1.9)
-  Goal: cut -20%, recomp -5%, maintain 0%, lean_bulk +10%
+  Goal: cut -20%, recomp -5%, maintain and healthy 0%, lean_bulk +10%
   Protein 1.6-2.2 g/kg (ISSN); fibre max(25 g, 14 g per 1000 kcal);
   fat floor max(0.6 g/kg, 20% kcal); saturated fat < 10% kcal (WHO)
 """
@@ -36,7 +36,7 @@ ACTIVITY = {
     "active": 1.725,
     "very_active": 1.9,
 }
-GOAL_ADJUST = {"cut": -0.20, "recomp": -0.05, "maintain": 0.0, "lean_bulk": 0.10}
+GOAL_ADJUST = {"cut": -0.20, "recomp": -0.05, "maintain": 0.0, "healthy": 0.0, "lean_bulk": 0.10}
 GLUCOSE_LOWERING_MEDS = ("insulin", "sulfonylurea")
 MAX_DEFICIT_ON_GLUCOSE_MEDS = -0.10
 KCAL_FLOOR = {"male": 1500, "female": 1200, None: 1350}

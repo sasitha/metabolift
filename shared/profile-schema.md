@@ -37,7 +37,7 @@ Markdown with a flat YAML frontmatter block. Values are scalars or inline lists 
 | `injuries` | list of strings | e.g. `[left knee: avoid deep lunges]`. |
 | `activity_level` | `sedentary` \| `light` \| `moderate` \| `active` \| `very_active`, optional | If empty, `targets.py` estimates it from work pattern and training days. |
 | `work_pattern` | `desk` \| `standing` \| `manual` \| `shift` | |
-| `goal` | `lean_bulk` \| `recomp` \| `cut` \| `maintain` | Plus free text in `goal_notes`. |
+| `goal` | `lean_bulk` \| `recomp` \| `cut` \| `maintain` \| `healthy` | Plus free text in `goal_notes`. `healthy` (from the web app) is treated like `maintain`. |
 | `goal_notes` | string | e.g. "first pull-up; lower waist". |
 | `family_history` | list | User-stated only, e.g. `[type 2 diabetes, heart disease]`. |
 | `risk_factors` | list | User-stated only, e.g. `[high blood pressure, high LDL]`. Never inferred. |
@@ -53,6 +53,8 @@ Markdown with a flat YAML frontmatter block. Values are scalars or inline lists 
 | `meals_per_day` | int, default 3 | Plus snacks. |
 | `shake` | `true` \| `false` | Post-workout shake included in protein totals. |
 | `created` / `updated` | ISO date | |
+
+When the profile is synced with the metabolift backend, it travels as camelCase JSON with a few different values. See [`contract/README.md`](../contract/README.md) for the mapping and the safety rules both sides apply.
 
 The body under the frontmatter holds free-text notes (preferences, context). Skills may append notes there, but never personal data the user didn't give.
 

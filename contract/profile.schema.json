@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/<GITHUB_USER>/metabolift/contract/profile.schema.json",
+  "title": "metabolift profile (wire format)",
+  "description": "The profile as exchanged with the metabolift backend (camelCase JSON). The plugin's local profile.md uses snake_case and its own goal, experience and sex values; scripts/profile_io.py converts between the two. Every field is optional because onboarding steps can be skipped. Safety rules derived from these fields are in contract/README.md and contract/profile-cases.json.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "goal": {
+      "enum": [
+        "muscle",
+        "recomp",
+        "lose",
+        "maintain",
+        "healthy"
+      ],
+      "description": "muscle = lean bulk, lose = fat loss (cut), healthy = eat better at maintenance calories."
+    },
+    "goalNotes": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "sex": {
+      "enum": [
+        "f",
+        "m",
+        "x"
+      ],
+      "description": "Used for the BMR equation only. x = not given (midpoint)."
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 13,
+      "maximum": 100
+    },
+    "heightCm": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 250
+    },
+    "weightKg": {
+      "type": "number",
+      "minimum": 30,
+      "maximum": 300
+    },
+    "units": {
+      "enum": [
+        "metric",
+        "imperial"
+      ],
+      "description": "Display preference; stored values are always metric."
+    },
+    "country": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "activityLevel": {
+      "enum": [
+        "sedentary",
+        "light",
+        "moderate",
+        "active",
+        "very_active"
+      ]
+    },
+    "workPattern": {
+      "enum": [
+        "desk",
+        "standing",
+        "manual",
+        "shift"
+      ]
+    },
+    "trainingDaysPerWeek": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+    },
+    "minutesPerSession": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 240
+    },
+    "experience": {
+      "enum": [
+        "new",
+        "mid",
+        "adv"
+      ]
+    },
+    "equipment": {
+      "enum": [
+        "full_gym",
+        "home_dumbbells",
+        "bodyweight"
+      ]
+    },
+    "equipmentNotes": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "injuries": {
+      "$ref": "#/$defs/shortList"
+    },
+    "familyHistory": {
+      "$ref": "#/$defs/shortList",
+      "description": "User-stated only."
+    },
+    "riskFactors": {
+      "$ref": "#/$defs/shortList",
+      "description": "User-stated only, never inferred."
+    },
+    "safetyFlags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "insulin",
+          "sulfonylurea",
+          "heart",
+          "kidney",
+          "pregnancy",
+          "under18",
+          "disordered_eating"
+        ]
+      }
+    },
+    "nutritionMode": {
+      "enum": [
+        "numbers",
+        "general"
+      ],
+      "description": "general = no calorie, macro, portion-weight or body-weight numbers anywhere."
+    },
+    "dietaryPattern": {
+      "enum": [
+        "omnivore",
+        "pescatarian",
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    "diets": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "description": "Web app labels (e.g. Halal, Dairy-free). dietaryPattern is the machine-readable part."
+    },
+    "exclusions": {
+      "$ref": "#/$defs/shortList"
+    },
+    "allergies": {
+      "$ref": "#/$defs/shortList"
+    },
+    "avoid": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Free-text foods to avoid (web app)."
+    },
+    "cuisines": {
+      "$ref": "#/$defs/shortList"
+    },
+    "eatingWindow": {
+      "type": "string",
+      "pattern": "^(off|[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9])$"
+    },
+    "mealPrep": {
+      "enum": [
+        "batch",
+        "daily",
+        "mixed"
+      ]
+    },
+    "batchCook": {
+      "type": "boolean"
+    },
+    "batchDay": {
+      "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ]
+    },
+    "mealsPerDay": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6
+    },
+    "shake": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "shortList": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    }
+  }
+}

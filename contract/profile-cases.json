@@ -1,0 +1,103 @@
+{
+  "description": "Shared test cases for the profile contract. Both the plugin (tests/test_contract.py) and the backend (lambda/test/profile-safety.test.ts) must pass every case. 'safety' cases check the derived safety state (contract/README.md); 'conversions' check plugin <-> wire field mapping.",
+  "safety": [
+    {
+      "name": "adult with no flags keeps numbers",
+      "profile": { "age": 40, "goal": "lose", "safetyFlags": [] },
+      "expect": { "safetyFlags": [], "nutritionMode": "numbers", "numbersWithheld": false }
+    },
+    {
+      "name": "missing safety fields default to numbers mode",
+      "profile": { "goal": "muscle" },
+      "expect": { "safetyFlags": [], "nutritionMode": "numbers", "numbersWithheld": false }
+    },
+    {
+      "name": "under 18 adds the under18 flag and withholds numbers",
+      "profile": { "age": 16, "goal": "muscle" },
+      "expect": { "safetyFlags": ["under18"], "nutritionMode": "numbers", "numbersWithheld": true }
+    },
+    {
+      "name": "exactly 18 is an adult",
+      "profile": { "age": 18 },
+      "expect": { "safetyFlags": [], "nutritionMode": "numbers", "numbersWithheld": false }
+    },
+    {
+      "name": "under18 flag without an age still withholds numbers",
+      "profile": { "safetyFlags": ["under18"] },
+      "expect": { "safetyFlags": ["under18"], "nutritionMode": "numbers", "numbersWithheld": true }
+    },
+    {
+      "name": "disordered eating forces general mode even if numbers was asked for",
+      "profile": { "age": 30, "safetyFlags": ["disordered_eating"], "nutritionMode": "numbers", "eatingWindow": "10:00-18:00" },
+      "expect": { "safetyFlags": ["disordered_eating"], "nutritionMode": "general", "eatingWindow": "off", "numbersWithheld": true }
+    },
+    {
+      "name": "general mode chosen without a flag withholds numbers",
+      "profile": { "age": 30, "nutritionMode": "general" },
+      "expect": { "safetyFlags": [], "nutritionMode": "general", "numbersWithheld": true }
+    },
+    {
+      "name": "insulin turns off an eating window but keeps numbers",
+      "profile": { "age": 50, "safetyFlags": ["insulin"], "eatingWindow": "12:00-20:00" },
+      "expect": { "safetyFlags": ["insulin"], "nutritionMode": "numbers", "eatingWindow": "off", "numbersWithheld": false }
+    },
+    {
+      "name": "sulfonylurea turns off an eating window",
+      "profile": { "age": 55, "safetyFlags": ["sulfonylurea"], "eatingWindow": "09:00-17:00" },
+      "expect": { "safetyFlags": ["sulfonylurea"], "nutritionMode": "numbers", "eatingWindow": "off", "numbersWithheld": false }
+    },
+    {
+      "name": "pregnancy turns off an eating window",
+      "profile": { "age": 31, "safetyFlags": ["pregnancy"], "eatingWindow": "08:00-16:00" },
+      "expect": { "safetyFlags": ["pregnancy"], "nutritionMode": "numbers", "eatingWindow": "off", "numbersWithheld": false }
+    },
+    {
+      "name": "heart and kidney flags keep numbers and leave the eating window alone",
+      "profile": { "age": 60, "safetyFlags": ["kidney", "heart"], "eatingWindow": "08:00-18:00" },
+      "expect": { "safetyFlags": ["heart", "kidney"], "nutritionMode": "numbers", "eatingWindow": "08:00-18:00", "numbersWithheld": false }
+    },
+    {
+      "name": "flags are de-duplicated and sorted",
+      "profile": { "age": 15, "safetyFlags": ["under18", "insulin", "insulin"] },
+      "expect": { "safetyFlags": ["insulin", "under18"], "nutritionMode": "numbers", "numbersWithheld": true }
+    }
+  ],
+  "conversions": [
+    {
+      "name": "full plugin profile",
+      "plugin": {
+        "schema_version": 1, "age": 38, "sex": "female", "height_cm": 168, "weight_kg": 72, "units": "metric",
+        "experience": "beginner", "days_per_week": 3, "minutes_per_session": 45, "equipment": "home_dumbbells",
+        "equipment_notes": "adjustable dumbbells to 20 kg, bench", "injuries": [], "activity_level": "light",
+        "work_pattern": "desk", "goal": "recomp", "goal_notes": "get stronger", "family_history": ["type 2 diabetes"],
+        "risk_factors": [], "safety_flags": [], "nutrition_mode": "numbers", "dietary_pattern": "omnivore",
+        "exclusions": ["pork"], "allergies": [], "cuisines": ["thai", "mediterranean"], "eating_window": "off",
+        "meal_prep": "batch", "batch_day": "sunday", "meals_per_day": 3, "shake": true
+      },
+      "wire": {
+        "schemaVersion": 1, "age": 38, "sex": "f", "heightCm": 168, "weightKg": 72, "units": "metric",
+        "experience": "new", "trainingDaysPerWeek": 3, "minutesPerSession": 45, "equipment": "home_dumbbells",
+        "equipmentNotes": "adjustable dumbbells to 20 kg, bench", "injuries": [], "activityLevel": "light",
+        "workPattern": "desk", "goal": "recomp", "goalNotes": "get stronger", "familyHistory": ["type 2 diabetes"],
+        "riskFactors": [], "safetyFlags": [], "nutritionMode": "numbers", "dietaryPattern": "omnivore",
+        "exclusions": ["pork"], "allergies": [], "cuisines": ["thai", "mediterranean"], "eatingWindow": "off",
+        "mealPrep": "batch", "batchCook": true, "batchDay": "sunday", "mealsPerDay": 3, "shake": true
+      }
+    },
+    {
+      "name": "goal, experience and sex value mapping",
+      "plugin": { "goal": "lean_bulk", "experience": "advanced", "sex": "male" },
+      "wire": { "goal": "muscle", "experience": "adv", "sex": "m" }
+    },
+    {
+      "name": "cut maps to lose, intermediate to mid, missing sex to x",
+      "plugin": { "goal": "cut", "experience": "intermediate", "sex": null },
+      "wire": { "goal": "lose", "experience": "mid", "sex": "x" }
+    },
+    {
+      "name": "healthy and maintain pass through",
+      "plugin": { "goal": "healthy", "meal_prep": "daily" },
+      "wire": { "goal": "healthy", "mealPrep": "daily", "batchCook": false }
+    }
+  ]
+}
