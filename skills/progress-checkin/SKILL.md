@@ -1,7 +1,7 @@
 ---
 name: progress-checkin
 description: Logs a weekly metabolift check-in (bodyweight, waist, key lifts, energy, sleep, stress, optional fasting glucose or HbA1c), compares it with earlier entries, and makes small, explained adjustments to calories, training volume or exercises, plus stress and sleep support. Use when the user wants to log progress, do a check-in or weekly review, says their weight or a lift has stalled, or asks whether to change their plan.
-allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*) mcp__plugin_metabolift-cloud_metabolift__get_profile mcp__plugin_metabolift-cloud_metabolift__get_progress mcp__plugin_metabolift-cloud_metabolift__get_days
 license: MIT
 ---
 
@@ -9,6 +9,7 @@ license: MIT
 
 Read first:
 - `${CLAUDE_PLUGIN_ROOT}/shared/safety.md`: overrides everything.
+- `${CLAUDE_PLUGIN_ROOT}/shared/cloud.md`: only if the metabolift app tools are available (the app is then the source of truth).
 - [references/adjustment-rules.md](references/adjustment-rules.md): when and how to change things.
 - [references/recovery.md](references/recovery.md): stress and sleep techniques.
 

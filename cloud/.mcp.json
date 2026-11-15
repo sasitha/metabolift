@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "metabolift": {
+      "type": "http",
+      "url": "https://api.staging.metabolift.sasitha.dev/mcp",
+      "oauth": {
+        "clientId": "<PLUGIN_CLIENT_ID>",
+        "callbackPort": 47821,
+        "scopes": "openid email metabolift/mcp.read metabolift/mcp.write"
+      }
+    }
+  }
+}

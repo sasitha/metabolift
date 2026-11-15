@@ -1,7 +1,7 @@
 ---
 name: strength-program
 description: Designs strength training programs matched to the user's metabolift profile (experience, days per week, session length, equipment, injuries), with progression and deload rules, zone 2 cardio for heart and metabolic health, and desk-worker exercise snacks. Use when the user asks for a workout plan, training program, gym or home routine, dumbbell or bodyweight workouts, how to progress or break a plateau, or how to fit in cardio.
-allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*) mcp__plugin_metabolift-cloud_metabolift__get_profile mcp__plugin_metabolift-cloud_metabolift__get_progress
 license: MIT
 ---
 
@@ -9,6 +9,7 @@ license: MIT
 
 Read first:
 - `${CLAUDE_PLUGIN_ROOT}/shared/safety.md`: overrides everything.
+- `${CLAUDE_PLUGIN_ROOT}/shared/cloud.md`: only if the metabolift app tools are available (the app is then the source of truth).
 - [references/programming.md](references/programming.md): split choice, sets/reps/RIR, progression, deloads, templates.
 - [references/exercise-library.md](references/exercise-library.md): exercises by pattern, with gym / dumbbell / bodyweight swaps and injury substitutions.
 - [references/cardio-and-desk.md](references/cardio-and-desk.md): zone 2, intervals, exercise and mobility snacks.

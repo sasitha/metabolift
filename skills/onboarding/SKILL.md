@@ -1,7 +1,7 @@
 ---
 name: onboarding
 description: Sets up or updates a metabolift profile through a short, friendly interview (body stats, health screen, training setup, food preferences), saves it locally, and calculates calorie, protein and fibre targets. Use when the user wants to get started with metabolift, set up or edit their fitness and nutrition profile, says "onboard me" or "set me up", or asks to recalculate their targets.
-allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*) mcp__plugin_metabolift-cloud_metabolift__get_profile
 license: MIT
 ---
 
@@ -9,7 +9,7 @@ license: MIT
 
 Build the user's profile. Every other metabolift skill depends on it.
 
-Read first: `${CLAUDE_PLUGIN_ROOT}/shared/safety.md` (rules that override everything) and `${CLAUDE_PLUGIN_ROOT}/shared/profile-schema.md` (fields and allowed values).
+Read first: `${CLAUDE_PLUGIN_ROOT}/shared/safety.md` (rules that override everything) and `${CLAUDE_PLUGIN_ROOT}/shared/profile-schema.md` (fields and allowed values). If the metabolift app tools are available, also read `${CLAUDE_PLUGIN_ROOT}/shared/cloud.md`: an existing app profile is the starting point, and the finished profile is saved there too.
 
 ## Workflow
 

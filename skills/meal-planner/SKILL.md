@@ -1,7 +1,7 @@
 ---
 name: meal-planner
 description: Creates blood-sugar-aware, heart-healthy weekly meal plans, recipes and grocery lists matched to the user's metabolift profile (protein and calorie targets, diet, allergies, cuisines, batch-cook day). Use when the user asks for a meal plan, meal prep, what to eat this week, recipes, a grocery or shopping list, or help hitting protein, fibre or macro targets.
-allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*) mcp__plugin_metabolift-cloud_metabolift__get_profile mcp__plugin_metabolift-cloud_metabolift__get_pantry mcp__plugin_metabolift-cloud_metabolift__list_recipes mcp__plugin_metabolift-cloud_metabolift__get_current_meal_plan mcp__plugin_metabolift-cloud_metabolift__list_meal_plans mcp__plugin_metabolift-cloud_metabolift__get_meal_plan mcp__plugin_metabolift-cloud_metabolift__get_days mcp__plugin_metabolift-cloud_metabolift__get_grocery_list
 license: MIT
 ---
 
@@ -9,6 +9,7 @@ license: MIT
 
 Read first:
 - `${CLAUDE_PLUGIN_ROOT}/shared/safety.md`: overrides everything.
+- `${CLAUDE_PLUGIN_ROOT}/shared/cloud.md`: only if the metabolift app tools are available (the app is then the source of truth).
 - [references/nutrition-framework.md](references/nutrition-framework.md): the rules and the quality checklist.
 - [references/recipe-library.md](references/recipe-library.md): recipes with macros. Prefer these; their ids work with `macros.py`.
 

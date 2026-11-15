@@ -45,6 +45,12 @@ claude plugin install metabolift@metabolift
 
 The scripts need Python 3.10+ with no extra packages. Without Python, the skills fall back to showing their formulas.
 
+**Using the metabolift app?** Add the optional cloud plugin so the coach works with your app profile, meal plans, pantry and progress. Then run `/mcp` to sign in. See [cloud/README.md](cloud/README.md).
+
+```
+/plugin install metabolift-cloud@metabolift
+```
+
 ## Quick start
 
 ```
@@ -147,7 +153,7 @@ More in [docs/architecture.md](docs/architecture.md).
 
 ## Privacy
 
-Your data stays in your own files: `~/.metabolift/profile.md`, `log.md` and saved plans. The plugin has no server, no telemetry, no MCP connections and no network calls. Delete `~/.metabolift/` to remove everything. A project-local `./.metabolift/` overrides the home folder and is git-ignored in this repo. Conversations with Claude are covered by your Claude account's own data settings.
+Your data stays in your own files: `~/.metabolift/profile.md`, `log.md` and saved plans. The `metabolift` plugin has no server, no telemetry, no MCP connections and no network calls. Data goes to the metabolift app only if you install the separate, opt-in `metabolift-cloud` plugin and sign in. That plugin reads your app data and saves only what you approve, such as committed meal plans and weigh-ins. Number-free profiles get no calorie, macro or weight numbers from the server at all. Delete `~/.metabolift/` to remove everything. A project-local `./.metabolift/` overrides the home folder and is git-ignored in this repo. Conversations with Claude are covered by your Claude account's own data settings.
 
 ## Safety
 

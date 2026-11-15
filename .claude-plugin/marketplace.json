@@ -11,7 +11,22 @@
       "source": "./",
       "description": "Evidence-based strength and nutrition coach with blood-sugar-aware, heart-healthy recommendations.",
       "category": "health",
-      "tags": ["fitness", "nutrition", "metabolic-health"]
+      "tags": [
+        "fitness",
+        "nutrition",
+        "metabolic-health"
+      ]
+    },
+    {
+      "name": "metabolift-cloud",
+      "source": "./cloud",
+      "description": "Opt-in sync with your metabolift app account: read your profile, plans, pantry and progress, and save committed meal plans and weigh-ins.",
+      "category": "health",
+      "tags": [
+        "fitness",
+        "nutrition",
+        "sync"
+      ]
     }
   ]
 }

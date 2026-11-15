@@ -26,11 +26,49 @@ class TestManifests(unittest.TestCase):
     def test_marketplace(self):
         for key in ("name", "owner", "plugins"):
             self.assertIn(key, MARKET)
-        self.assertEqual(len(MARKET["plugins"]), 1)
-        entry = MARKET["plugins"][0]
-        self.assertEqual(entry["name"], PLUGIN["name"])
-        self.assertEqual(entry["source"], "./")
-        self.assertNotIn("version", entry, "version belongs in plugin.json only")
+        entries = {e["name"]: e for e in MARKET["plugins"]}
+        self.assertEqual(set(entries), {"metabolift", "metabolift-cloud"})
+        self.assertEqual(entries["metabolift"]["source"], "./")
+        self.assertEqual(entries["metabolift-cloud"]["source"], "./cloud")
+        for entry in entries.values():
+            self.assertNotIn("version", entry, "version belongs in plugin.json only")
+
+    def test_base_plugin_makes_no_network_calls(self):
+        """The base plugin stays local; only the opt-in cloud plugin declares an MCP server."""
+        self.assertFalse((ROOT / ".mcp.json").exists())
+        self.assertNotIn("mcpServers", PLUGIN)
+
+
+class TestCloudPlugin(unittest.TestCase):
+    CLOUD = ROOT / "cloud"
+    CALLBACK_PORT = 47821  # must match the backend's PLUGIN_CALLBACK_PORT (Cognito callback URL)
+    TOOL_PREFIX = "mcp__plugin_metabolift-cloud_metabolift__"
+
+    def test_manifest(self):
+        manifest = json.loads((self.CLOUD / ".claude-plugin" / "plugin.json").read_text())
+        self.assertEqual(manifest["name"], "metabolift-cloud")
+        self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
+        self.assertIn("privacyPolicyUrl", manifest)
+
+    def test_mcp_server(self):
+        servers = json.loads((self.CLOUD / ".mcp.json").read_text())["mcpServers"]
+        self.assertEqual(list(servers), ["metabolift"])
+        server = servers["metabolift"]
+        self.assertEqual(server["type"], "http")
+        self.assertRegex(server["url"], r"^https://[^/]+/mcp$")
+        self.assertTrue(server["oauth"]["clientId"])
+        self.assertEqual(server["oauth"]["callbackPort"], self.CALLBACK_PORT)
+        self.assertEqual(server["oauth"]["scopes"].split(),
+                         ["openid", "email", "metabolift/mcp.read", "metabolift/mcp.write"])
+
+    def test_skills_only_preapprove_read_tools(self):
+        for skill in SKILLS:
+            allowed = read_frontmatter(skill / "SKILL.md")["allowed-tools"].split()
+            tools = [t[len(self.TOOL_PREFIX):] for t in allowed if t.startswith(self.TOOL_PREFIX)]
+            with self.subTest(skill=skill.name):
+                self.assertIn("get_profile", tools)
+                self.assertTrue(all(t.startswith(("get_", "list_")) for t in tools), tools)
+                self.assertIn("shared/cloud.md", (skill / "SKILL.md").read_text())
 
     def test_version_matches_changelog(self):
         changelog = (ROOT / "CHANGELOG.md").read_text()

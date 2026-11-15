@@ -11,6 +11,7 @@
 | Scripts | `scripts/*.py` | Deterministic calculators, standard library only, each with a CLI and tests. |
 | Data | `skills/meal-planner/references/recipes.json` | Recipe source of truth. `recipe-library.md` is generated from it. |
 | Contract | `contract/profile.schema.json`, `profile-cases.json` | The profile's wire format and safety rules shared with the metabolift backend, which keeps a tested copy. |
+| Cloud sync (optional) | `cloud/` (plugin `metabolift-cloud`), `shared/cloud.md` | A separate plugin in the same marketplace that declares the app's remote MCP server (OAuth via Cognito). The skills use its tools only when they're available, so the base plugin stays local. |
 | User state | `~/.metabolift/profile.md`, `log.md`, `plans/`, `program-*.md` | Human-readable Markdown owned by the user. |
 
 ## Data flow

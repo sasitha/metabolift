@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - `meal-planner` now drafts the menu first and lets the user refine it over several rounds (availability, preferences). The macro audit, portion balancing, recipe cards and grocery list are built only after the user commits to the menu. Requests that ask for the finished plan up front still get it in one go.
 
 ### Added
+- `metabolift-cloud` plugin (`cloud/`): opt-in sync with the metabolift app through its remote MCP server (profile, days, meal plans, groceries, pantry, recipes, progress; saves committed meal plans, plan edits and weigh-ins). Sign-in is OAuth via `/mcp`. The base plugin is unchanged and still makes no network calls.
+- `shared/cloud.md`: how the skills and the coach use the app tools when they're available (app as source of truth, save only after commit, re-read on version conflicts, local fallback).
 - `contract/`: the profile's wire format (JSON Schema) shared with the metabolift backend, the derived safety rules both sides apply (under 18, disordered eating, eating window, when numbers are withheld), and shared test cases.
 - `profile_io.to_wire()` / `from_wire()` to convert between the local profile and the backend format, and `safety_state()`.
 - `healthy` goal (treated like `maintain`), so profiles from the web app convert cleanly.
