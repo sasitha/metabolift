@@ -4,9 +4,9 @@
       "type": "http",
       "url": "https://api.staging.metabolift.sasitha.dev/mcp",
       "oauth": {
-        "clientId": "<PLUGIN_CLIENT_ID>",
+        "clientId": "3n42qtir83ssebie1d60un5bn0",
         "callbackPort": 47821,
-        "scopes": "openid email metabolift/mcp.read metabolift/mcp.write"
+        "scopes": "openid email https://api.staging.metabolift.sasitha.dev/mcp/read https://api.staging.metabolift.sasitha.dev/mcp/write"
       }
     }
   }

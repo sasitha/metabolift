@@ -58,8 +58,9 @@ class TestCloudPlugin(unittest.TestCase):
         self.assertRegex(server["url"], r"^https://[^/]+/mcp$")
         self.assertTrue(server["oauth"]["clientId"])
         self.assertEqual(server["oauth"]["callbackPort"], self.CALLBACK_PORT)
+        # Cognito resource binding: the custom scopes live under a resource server named by the MCP URL.
         self.assertEqual(server["oauth"]["scopes"].split(),
-                         ["openid", "email", "metabolift/mcp.read", "metabolift/mcp.write"])
+                         ["openid", "email", f"{server['url']}/read", f"{server['url']}/write"])
 
     def test_skills_only_preapprove_read_tools(self):
         for skill in SKILLS:
