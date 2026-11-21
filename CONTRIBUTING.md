@@ -21,8 +21,8 @@ claude plugin validate --strict .
 
 | Change | Location |
 |---|---|
-| Arithmetic (targets, sums, trends) | `scripts/`, with tests in `tests/`. Standard library only. |
-| Rules the model follows | the skill's `references/`, or `shared/` when several skills use it. Keep `SKILL.md` lean (under about 60 lines). |
+| Arithmetic (targets, sums, trends) | `scripts/`, with tests in `tests/`. Standard library only. Then run `python3 tools/build_skills.py`. |
+| Rules the model follows | the skill's `references/`, or `shared/` when several skills use it (then run `python3 tools/build_skills.py`). Keep `SKILL.md` lean (under about 80 lines). Skills may only link to files inside their own folder. |
 | Recipes | `skills/meal-planner/references/recipes.json`, then run `python3 scripts/render_recipes.py` |
 | Trigger prompts | `tools/trigger_prompts.json`, then run `python3 tools/gen_trigger_evals.py` |
 | Behaviour or safety eval | a new folder in `evals/` with `prompt.md` and `graders/` |
@@ -42,4 +42,4 @@ PRs that touch `shared/safety.md`, a skill's safety handling, or the guards in `
 
 ## Privacy
 
-Never commit personal data: no real profiles, logs or names. `.metabolift/` is git-ignored. Eval seed profiles must be fictional.
+Never commit personal data: no real profiles, logs, names or account details. Example profiles in docs and tests must be fictional. Don't commit test-account credentials.

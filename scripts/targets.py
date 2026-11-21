@@ -2,8 +2,7 @@
 """Daily nutrition targets: BMR, TDEE, calories for a goal, protein, fat, fibre.
 
 Usage:
-  python3 targets.py --profile                 # auto-find ./.metabolift or ~/.metabolift profile
-  python3 targets.py --profile path/to/profile.md --json
+  python3 targets.py --app-profile /tmp/metabolift/profile.json --json   # get_profile result
   python3 targets.py --age 45 --sex female --height-cm 165 --weight-kg 68 \
                      --activity light --goal recomp
 
@@ -252,7 +251,7 @@ def to_markdown(t: Dict[str, Any], imperial: bool = False) -> str:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="metabolift nutrition targets",
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    p.add_argument("--profile", nargs="?", const="auto", help="profile path, or no value to auto-find")
+    p.add_argument("--app-profile", metavar="FILE", help="get_profile result saved as JSON (the user's app profile)")
     p.add_argument("--age", type=int)
     p.add_argument("--sex")
     p.add_argument("--height-cm", type=float)
@@ -270,20 +269,19 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.profile:
-            path = profile_io.find_profile() if args.profile == "auto" else Path(args.profile)
-            if not path or not Path(path).is_file():
-                print("error: no profile found (looked in ./.metabolift and ~/.metabolift). "
-                      "Run /metabolift:onboarding or pass the values directly.", file=sys.stderr)
-                return 2
-            prof = profile_io.load_profile(path)
+        if args.app_profile:
+            app = profile_io.load_app_profile(Path(args.app_profile))
+            if app["numbers_withheld"]:
+                raise SafetyBlock("Numbers are switched off for this profile (under 18, or number-free mode). "
+                                  "Give general, supportive guidance only.")
+            prof = app["profile"]
             imperial = args.imperial or str(prof.get("units", "")).lower() == "imperial"
             result = from_profile(prof)
         else:
             height = args.height_cm or (units.parse_height(args.height) if args.height else None)
             weight = args.weight_kg or (units.lb_to_kg(args.weight_lb) if args.weight_lb else None)
             if args.age is None or height is None or weight is None:
-                print("error: need --profile, or --age, --height-cm/--height and --weight-kg/--weight-lb",
+                print("error: need --app-profile, or --age, --height-cm/--height and --weight-kg/--weight-lb",
                       file=sys.stderr)
                 return 2
             imperial = args.imperial
@@ -295,7 +293,7 @@ def main(argv=None) -> int:
     except SafetyBlock as exc:
         print(f"withheld: {exc}", file=sys.stderr)
         return 3
-    except ValueError as exc:
+    except (ValueError, FileNotFoundError) as exc:  # json.JSONDecodeError is a ValueError
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

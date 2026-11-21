@@ -75,13 +75,13 @@ class TestSchema(unittest.TestCase):
         self.assertEqual(sorted(profile_io.EXPERIENCE_TO_WIRE.values()), sorted(SCHEMA["properties"]["experience"]["enum"]))
         self.assertEqual(sorted([*profile_io.SEX_TO_WIRE.values(), "x"]), sorted(SCHEMA["properties"]["sex"]["enum"]))
 
-    def test_example_profile_converts_to_valid_wire(self):
+    def test_example_profile_is_valid(self):
+        """The save_profile example in shared/profile-schema.md matches the contract."""
         doc = (ROOT / "shared" / "profile-schema.md").read_text()
-        block = doc.split("```markdown\n", 1)[1].split("```", 1)[0]
-        front, _ = profile_io.split_frontmatter(block)
-        wire = profile_io.to_wire(profile_io.parse_frontmatter(front))
-        self.assertEqual(validate(wire, SCHEMA), [])
-        self.assertNotIn("name", wire)
+        example = json.loads(doc.split("```json\n", 1)[1].split("```", 1)[0])
+        self.assertEqual(validate(example["profile"], SCHEMA), [])
+        local = profile_io.from_wire(example["profile"])
+        self.assertIn("kcal", targets.from_profile(local))
 
 
 class TestConversions(unittest.TestCase):

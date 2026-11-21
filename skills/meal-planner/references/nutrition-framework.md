@@ -1,6 +1,6 @@
 # Nutrition framework
 
-These rules apply to every plan. Targets come from `targets.py` (or `shared/formulas.md`). Citations are in `shared/sources.md`.
+These rules apply to every plan. Targets come from `scripts/targets.py` (or `references/shared/formulas.md`). Citations are in `references/shared/sources.md`.
 
 ## 1. Energy and protein
 - Daily calories within the audit range (target ±100 kcal) on most days. Average the week on target.
@@ -54,14 +54,14 @@ Substitutions, storage, flavour tips.
 ```
 Scale ingredients to the servings in the plan, not to the library's default. In general mode, drop the macros line.
 
-## 8. General mode (`nutrition_mode: general`)
+## 8. General mode (`numbersWithheld: true`)
 - No calories, macros, grams, portion weights, weight goals or audits.
 - Plate model: about half vegetables, a quarter protein, a quarter whole-grain or starchy carbs, plus some healthy fat. Regular meals and snacks, with flexibility and variety.
 - Replace the audit with a short **balance check** in words (e.g. "protein at every meal, legumes 3 times, oily fish twice").
 - Never use the words diet, cheat, clean/dirty, guilt-free, or burn off.
 
 ## 9. Eating window, walks, timing
-- `eating_window` set: schedule all meals and snacks inside it. If it's `off`, don't impose or suggest one.
+- `eatingWindow` set: schedule all meals and snacks inside it. If it's `off`, don't impose or suggest one.
 - Optionally suggest a **10-20 minute easy walk after meals** (especially the largest meal) as glucose-friendly. Frame it as an option, not a rule.
 - Training days: a protein- and carb-containing meal within a few hours either side of the session. Exact timing matters less than daily totals.
 

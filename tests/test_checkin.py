@@ -14,28 +14,37 @@ def entry(day_offset, **kw):
     return {"date": d, **kw}
 
 
-class TestParsing(unittest.TestCase):
-    def test_parse_lift(self):
-        self.assertEqual(checkin.parse_lift("Bench Press 60x8"), {"name": "bench press", "weight": 60.0, "reps": 8})
-        self.assertEqual(checkin.parse_lift("squat 82.5 x 5 x 3")["weight"], 82.5)
-        self.assertEqual(checkin.parse_lift("pull-up bwx8"), {"name": "pull-up", "weight": 0.0, "reps": 8})
+# A get_progress result, as the MCP server returns it.
+PROGRESS = {
+    "weights": {"from": "2026-01-01", "to": "2026-01-22", "entries": [
+        {"date": "2026-01-01", "weightKg": 80.0}, {"date": "2026-01-08", "weightKg": 80.1},
+        {"date": "2026-01-15", "weightKg": 79.9}, {"date": "2026-01-22", "weightKg": 80.0}],
+        "avg7": 80.0, "changePerWeekKg": 0},
+    "checkins": {"checkins": [
+        {"date": "2026-01-08", "waistCm": 88, "sleepHours": 6, "energy": 3, "stress": 4},
+        {"date": "2026-01-22", "waistCm": 87, "sleepHours": 6.5, "stress": 5, "fastingGlucoseMmol": 5.8}]},
+    "bests": {"bests": [
+        {"exerciseId": "goblet-squat", "name": "Goblet squat", "e1rm": 32, "weightKg": 24, "reps": 10, "date": "2025-12-20"},
+        {"exerciseId": "dumbbell-bench-press", "name": "Dumbbell bench press", "e1rm": 26, "weightKg": 20, "reps": 8, "date": "2026-01-20"}]},
+}
+TODAY = dt.date(2026, 1, 22)
+
+
+class TestFromProgress(unittest.TestCase):
+    def test_weights_and_checkins_merge_by_date(self):
+        es = checkin.entries_from_progress(PROGRESS)
+        self.assertEqual([e["date"] for e in es], ["2026-01-01", "2026-01-08", "2026-01-15", "2026-01-22"])
+        self.assertEqual(es[1], {"date": "2026-01-08", "weight_kg": 80.1, "waist_cm": 88, "sleep_h": 6, "energy": 3, "stress": 4})
+        self.assertEqual(es[3]["fasting_glucose_mmol"], 5.8)
+
+    def test_bare_lists_and_missing_parts(self):
+        es = checkin.entries_from_progress({"weights": [{"date": "2026-01-01", "weightKg": 70}]})
+        self.assertEqual(es, [{"date": "2026-01-01", "weight_kg": 70.0}])
+        self.assertEqual(checkin.entries_from_progress({}), [])
+
+    def test_bad_dates_are_rejected(self):
         with self.assertRaises(ValueError):
-            checkin.parse_lift("squat heavy")
-
-    def test_round_trip(self):
-        e = {"date": "2026-01-05", "weight_kg": 80.2, "waist_cm": 90, "energy": 4, "sleep_h": 6.5,
-             "lifts": [checkin.parse_lift("squat 100x5"), checkin.parse_lift("push-up bwx20")], "notes": "good week"}
-        text = checkin.LOG_HEADER + "\n" + checkin.format_entry(e)
-        parsed = checkin.parse_log(text)
-        self.assertEqual(len(parsed), 1)
-        p = parsed[0]
-        self.assertEqual(p["weight_kg"], 80.2)
-        self.assertEqual(p["notes"], "good week")
-        self.assertEqual([l["name"] for l in p["lifts"]], ["squat", "push-up"])
-
-    def test_entries_sorted(self):
-        text = "## 2026-02-01\n- weight_kg: 80\n\n## 2026-01-01\n- weight_kg: 81\n"
-        self.assertEqual([e["date"] for e in checkin.parse_log(text)], ["2026-01-01", "2026-02-01"])
+            checkin.entries_from_progress({"checkins": {"checkins": [{"date": "yesterday", "energy": 3}]}})
 
 
 class TestWeightTrend(unittest.TestCase):
@@ -76,20 +85,12 @@ class TestWeightTrend(unittest.TestCase):
 
 
 class TestLiftsLabsWellbeing(unittest.TestCase):
-    def test_stall_detection(self):
-        es = [entry(i, lifts=[checkin.parse_lift(s)]) for i, s in
-              enumerate(["squat 80x5", "squat 82.5x5", "squat 82.5x4", "squat 82.5x5"])]
-        lt = checkin.lift_trends(es)["squat"]
-        self.assertEqual(lt["sessions_since_best"], 2)
-        self.assertTrue(lt["stalled"])
-
-    def test_progressing(self):
-        es = [entry(i, lifts=[checkin.parse_lift(f"press 40x{r}")]) for i, r in enumerate([6, 7, 8])]
-        self.assertFalse(checkin.lift_trends(es)["press"]["stalled"])
-
-    def test_bodyweight_uses_reps(self):
-        es = [entry(i, lifts=[checkin.parse_lift(f"pull-up bwx{r}")]) for i, r in enumerate([5, 6])]
-        self.assertEqual(checkin.lift_trends(es)["pull-up"]["best"], 6)
+    def test_stalled_when_best_is_three_weeks_old(self):
+        lifts = checkin.lift_status(PROGRESS["bests"]["bests"], TODAY)
+        self.assertTrue(lifts["goblet squat"]["stalled"])
+        self.assertEqual(lifts["goblet squat"]["days_since_best"], 33)
+        self.assertFalse(lifts["dumbbell bench press"]["stalled"])
+        self.assertEqual(lifts["dumbbell bench press"]["best_set"], "20 x 8")
 
     def test_labs_reference_ranges(self):
         labs = checkin.lab_status([entry(0, fasting_glucose_mmol=6.1, hba1c_pct=5.4)])
@@ -106,32 +107,24 @@ class TestLiftsLabsWellbeing(unittest.TestCase):
         self.assertTrue(wb["stress_high"])
 
 
-class TestCLI(unittest.TestCase):
-    def test_add_then_trends(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            log = str(Path(tmp) / "sub" / "log.md")
-            for d, w in [("2026-03-01", 82.0), ("2026-03-08", 81.6), ("2026-03-15", 81.1)]:
-                code, out, err = run_cli(checkin.main, ["--log", log, "add", "--date", d, "--weight-kg", str(w),
-                                                        "--lift", "deadlift 120x5", "--sleep-h", "7"])
-                self.assertEqual(code, 0, err)
-            text = Path(log).read_text()
-            self.assertTrue(text.startswith("# metabolift progress log"))
-            self.assertEqual(text.count("## 2026-03"), 3)
-            code, out, _ = run_cli(checkin.main, ["--log", log, "trends", "--goal", "cut", "--json"])
-            self.assertEqual(code, 0)
-            result = json.loads(out)
-            self.assertEqual(result["weight"]["verdict"], "on_track")
-            self.assertTrue(result["lifts"]["deadlift"]["stalled"])
+class TestTrends(unittest.TestCase):
+    def test_full_trends(self):
+        t = checkin.trends(checkin.entries_from_progress(PROGRESS), goal="cut",
+                           bests=PROGRESS["bests"]["bests"], today=TODAY)
+        self.assertEqual(t["weight"]["verdict"], "above_band")
+        self.assertEqual(t["waist_cm_change"], -1.0)
+        self.assertEqual(t["labs"]["fasting_glucose_mmol"]["status"], "above_reference")
+        self.assertTrue(t["wellbeing"]["stress_high"])
 
-    def test_imperial_add(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            log = str(Path(tmp) / "log.md")
-            run_cli(checkin.main, ["--log", log, "add", "--date", "2026-03-01", "--weight-lb", "180",
-                                   "--waist-in", "34", "--glucose-mgdl", "99"])
-            e = checkin.parse_log(Path(log).read_text())[0]
-            self.assertEqual(e["weight_kg"], 81.6)
-            self.assertEqual(e["waist_cm"], 86.4)
-            self.assertEqual(e["fasting_glucose_mmol"], 5.5)
+    def test_number_free_profiles_get_no_weight_waist_or_labs(self):
+        t = checkin.trends(checkin.entries_from_progress(PROGRESS), goal="cut",
+                           bests=PROGRESS["bests"]["bests"], today=TODAY, numbers_withheld=True)
+        for key in ("weight", "waist_cm_change", "labs"):
+            self.assertNotIn(key, t)
+        self.assertIn("goblet squat", t["lifts"])
+        md = checkin.trends_markdown(t)
+        self.assertNotIn("kg", md.replace("kg/", ""))
+        self.assertNotIn("Waist", md)
 
     def test_markdown_skips_missing_metrics(self):
         t = checkin.trends([entry(0, weight_kg=80, sleep_h=6)], goal="cut")
@@ -140,23 +133,42 @@ class TestCLI(unittest.TestCase):
         self.assertNotIn("None", md)
         self.assertIn("not enough data", md)
 
-    def test_empty_log(self):
+
+class TestCLI(unittest.TestCase):
+    def _write(self, tmp, name, data):
+        path = Path(tmp) / name
+        path.write_text(json.dumps(data))
+        return str(path)
+
+    def test_trends_from_app_data(self):
         with tempfile.TemporaryDirectory() as tmp:
-            code, out, _ = run_cli(checkin.main, ["--log", str(Path(tmp) / "none.md"), "trends"])
+            progress = self._write(tmp, "progress.json", PROGRESS)
+            profile = self._write(tmp, "profile.json", {"profile": {"goal": "lose", "age": 40}, "numbersWithheld": False})
+            code, out, _ = run_cli(checkin.main, ["trends", "--progress", progress, "--app-profile", profile,
+                                                  "--today", "2026-01-22", "--json"])
             self.assertEqual(code, 0)
-            self.assertIn("No check-ins", out)
+            t = json.loads(out)
+            self.assertEqual(t["goal"], "cut")  # app goal "lose" maps to the cut band
+            self.assertEqual(t["weight"]["kcal_change"], -checkin.KCAL_STEP)
 
-    def test_withheld_for_general_profile(self):
+    def test_number_free_profile_from_the_server(self):
         with tempfile.TemporaryDirectory() as tmp:
-            prof = Path(tmp) / "profile.md"
-            prof.write_text("---\nsafety_flags: [disordered_eating]\n---\n")
-            code, out, _ = run_cli(checkin.main, ["--log", str(Path(tmp) / "l.md"), "trends", "--profile", str(prof)])
-            self.assertEqual(code, 3)
+            progress = self._write(tmp, "progress.json", PROGRESS)
+            profile = self._write(tmp, "profile.json", {"profile": {"age": 30}, "numbersWithheld": True})
+            code, out, _ = run_cli(checkin.main, ["trends", "--progress", progress, "--app-profile", profile, "--json"])
+            self.assertEqual(code, 0)
+            self.assertNotIn("weight", json.loads(out))
 
-    def test_bad_date(self):
+    def test_nothing_logged_yet(self):
         with tempfile.TemporaryDirectory() as tmp:
-            code, _, _ = run_cli(checkin.main, ["--log", str(Path(tmp) / "l.md"), "add", "--date", "yesterday"])
-            self.assertEqual(code, 2)
+            progress = self._write(tmp, "progress.json", {"weights": {"entries": []}, "checkins": {"checkins": []}, "bests": {"bests": []}})
+            code, out, _ = run_cli(checkin.main, ["trends", "--progress", progress])
+            self.assertEqual(code, 0)
+            self.assertIn("No weigh-ins or check-ins", out)
+
+    def test_missing_file(self):
+        code, _, _ = run_cli(checkin.main, ["trends", "--progress", "/nonexistent.json"])
+        self.assertEqual(code, 2)
 
 
 if __name__ == "__main__":

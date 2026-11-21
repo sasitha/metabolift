@@ -54,6 +54,7 @@ jobs:
         run: |
           python scripts/render_recipes.py --check
           python tools/gen_trigger_evals.py --check
+          python tools/build_skills.py --check
 
   evals:
     name: Plugin evals
@@ -78,13 +79,12 @@ jobs:
           claude plugin eval . --tag trigger --ablation none \
             --trust-plugin --no-publish --threshold 0.8 \
             --json results-trigger.json --max-cost-usd "${{ inputs.max_cost_usd }}"
-      - name: Behaviour and safety evals
+      - name: Connect-first evals
         if: always()
         run: |
-          claude plugin eval . --tag behaviour --tag safety \
-            --trust-plugin --scaffold --no-publish --threshold 0.67 \
-            --allow-tools Write Edit "Bash(python3 *)" \
-            --json results-behaviour.json --max-cost-usd "${{ inputs.max_cost_usd }}"
+          claude plugin eval . --tag connect --ablation none \
+            --trust-plugin --no-publish --threshold 0.67 \
+            --json results-connect.json --max-cost-usd "${{ inputs.max_cost_usd }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

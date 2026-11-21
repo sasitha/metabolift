@@ -1,33 +1,35 @@
 ---
 name: progress-checkin
-description: Logs a weekly metabolift check-in (bodyweight, waist, key lifts, energy, sleep, stress, optional fasting glucose or HbA1c), compares it with earlier entries, and makes small, explained adjustments to calories, training volume or exercises, plus stress and sleep support. Use when the user wants to log progress, do a check-in or weekly review, says their weight or a lift has stalled, or asks whether to change their plan.
-allowed-tools: Read Write(~/.metabolift/**) Edit(~/.metabolift/**) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*) mcp__plugin_metabolift-cloud_metabolift__get_profile mcp__plugin_metabolift-cloud_metabolift__get_progress mcp__plugin_metabolift-cloud_metabolift__get_days
+description: Logs a weekly metabolift check-in to the user's app account (bodyweight, waist, key lifts, energy, sleep, stress, optional fasting glucose or HbA1c), compares it with earlier entries, and makes small, explained adjustments to calories, training volume or exercises, plus stress and sleep support. Use when the user wants to log progress, do a check-in or weekly review, says their weight or a lift has stalled, or asks whether to change their plan.
+allowed-tools: Read Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/*) Write(/tmp/metabolift/**) mcp__plugin_metabolift_metabolift__get_profile mcp__plugin_metabolift_metabolift__get_progress mcp__plugin_metabolift_metabolift__get_days mcp__plugin_metabolift_metabolift__get_program
 license: MIT
 ---
 
 # Progress check-in
 
-Read first:
-- `${CLAUDE_PLUGIN_ROOT}/shared/safety.md`: overrides everything.
-- `${CLAUDE_PLUGIN_ROOT}/shared/cloud.md`: only if the metabolift app tools are available (the app is then the source of truth).
-- [references/adjustment-rules.md](references/adjustment-rules.md): when and how to change things.
-- [references/recovery.md](references/recovery.md): stress and sleep techniques.
+**Scripts** live in this skill's `scripts/` folder. In Claude Code and Cowork run them as `python3 "${CLAUDE_SKILL_DIR}/scripts/<name>.py" ...`; in claude.ai chat run `python3 scripts/<name>.py ...` from this skill's folder. Scratch files go in `/tmp/metabolift/`.
 
-## 1. Profile
-- Print the disclaimer from `safety.md` if it hasn't been shown this session.
-- Read `./.metabolift/profile.md`, else `~/.metabolift/profile.md`.
-- **No profile:** the check-in can still be logged. Ask for their goal (cut / recomp / maintain / lean bulk) to interpret trends, and offer `/metabolift:onboarding`.
-- `nutrition_mode: general`: don't ask for weight or waist and don't show weight trends. Log lifts, energy, sleep, stress and mood only.
+## 0. Connect and load the profile
+- Follow [references/shared/connect.md](references/shared/connect.md): call `get_profile`. Not connected → explain how to connect and stop.
+- Read [references/shared/safety.md](references/shared/safety.md): it overrides everything. Print its disclaimer once per conversation.
+- Save the `get_profile` result to `/tmp/metabolift/profile.json` for the scripts.
+- Also read [references/adjustment-rules.md](references/adjustment-rules.md) (when and how to change things) and [references/recovery.md](references/recovery.md) (stress and sleep techniques).
+- `numbersWithheld: true`: don't ask for weight, waist or lab values, and don't show weight trends. Check in on lifts, energy, sleep, stress and mood only.
 
-## 2. Collect (one message, all optional)
-> Quick check-in: morning weight (ideally a 3-7 day average), waist at the navel, top set for your main lifts (e.g. "squat 80x5"), energy 1-5, average sleep hours, stress 1-5. If you track them: fasting glucose or a recent HbA1c. Anything else this week (illness, travel, a big deadline)?
+## 1. Collect (one message, all optional)
+> Quick check-in: morning weight (ideally a 3-7 day average), waist at the navel, how your main lifts went, energy 1-5, average sleep hours, stress 1-5. If you track them: fasting glucose or a recent HbA1c. Anything else this week (illness, travel, a big deadline)?
 
-Use the user's units; the script converts them (`--weight-lb`, `--waist-in`, `--glucose-mgdl`).
+Convert their units to metric with `scripts/units.py` (glucose in mg/dL: divide by 18).
 
-## 3. Log and compare
-- `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/checkin.py" add [--weight-kg ..] [--waist-cm ..] [--lift "squat 80x5"]... [--energy ..] [--sleep-h ..] [--stress ..] [--glucose-mmol ..] [--hba1c ..] [--notes ".."]`
-- `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/checkin.py" trends --profile --json` (exit 3 = weight trends withheld; continue without them).
-- **No Python / no writes:** print the dated entry in the log format (adjustment-rules §Log format) for the user to save. Compare with any earlier entries they paste. If there are fewer than 3 weigh-ins over 10+ days, say there isn't enough data yet.
+## 2. Log (after the user has given the values)
+- Weight: `log_weight` with today's date and kg.
+- Everything else: `log_checkin` with `waistCm`, `sleepHours`, `energy`, `stress`, `notes`, `fastingGlucoseMmol`, `hba1cPct` as given.
+- Lifts come from workouts logged in the app (`get_days` shows them). If they only told you a top set, mention it in `notes`.
+
+## 3. Compare
+- `get_progress` with `from` = 6 weeks ago. Save the result to `/tmp/metabolift/progress.json`.
+- Run `scripts/checkin.py trends --progress /tmp/metabolift/progress.json --app-profile /tmp/metabolift/profile.json --json`.
+- Fewer than 3 weigh-ins over 10+ days: say there isn't enough data for a calorie change yet.
 
 ## 4. Decide, using the rules only
 Apply [references/adjustment-rules.md](references/adjustment-rules.md) to the script's output. **Never change anything because of a single data point.** Make at most 1-2 changes per check-in.
@@ -37,4 +39,4 @@ Apply [references/adjustment-rules.md](references/adjustment-rules.md) to the sc
 2. **Changes**: each change with its reason in one line (e.g. "-150 kcal/day: down 0.1%/week over 3 weeks; target -0.25 to -1.0%"). If nothing changes, say "No changes: on track" and why.
 3. **Stress and sleep**: one brief question about workload and stress, and 1-2 techniques from `recovery.md` matched to what they reported.
 4. **Labs** (only if logged): in or out of the standard reference range. Anything outside: "discuss with your doctor". No interpretation beyond that.
-5. Offer to update the meal plan or program if something changed. If calories changed, update `profile.md` notes with the new target and date.
+5. Offer to update the meal plan or program if something changed. If calories change and the user agrees, save the new `targets` with `update_profile`.
