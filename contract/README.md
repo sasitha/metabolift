@@ -9,7 +9,7 @@ The shapes the plugin and the metabolift backend share. This repo is the source 
 
 ## Plugin ↔ wire
 
-The local `profile.md` keeps its snake_case keys (see `shared/profile-schema.md`). `scripts/profile_io.py` converts with `to_wire()` and `from_wire()`. Keys map by case (`height_cm` ↔ `heightCm`), except `days_per_week` ↔ `trainingDaysPerWeek`. Three fields use different values:
+The app profile is camelCase on the wire (see `shared/profile-schema.md`). The plugin's scripts work on snake_case field names internally, and `scripts/profile_io.py` converts with `to_wire()` and `from_wire()` (`load_app_profile()` reads a saved `get_profile` result). Keys map by case (`height_cm` ↔ `heightCm`), except `days_per_week` ↔ `trainingDaysPerWeek`. Three fields use different values:
 
 | Field | Plugin | Wire |
 |---|---|---|

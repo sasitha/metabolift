@@ -9,7 +9,7 @@ Call `get_profile`. In Claude Code its full name is `mcp__plugin_metabolift_meta
 - **No metabolift tools available, or the call says authentication is needed:** the account isn't connected. Explain how to connect, in one short message, and stop. Don't plan anything from memory or guesses.
   - **Claude app or claude.ai (chat, Cowork):** Customize → Plugins → metabolift → Connectors → **Connect**, then sign in.
   - **Claude Code:** run `/mcp`, pick **plugin:metabolift:metabolift**, choose **Authenticate**, then sign in.
-  - **No account yet:** sign up in the metabolift app first, then connect.
+  - **No account yet:** sign up in the metabolift app first (https://app.staging.metabolift.sasitha.dev, the preview service), then connect.
   - Sign-in opens the metabolift login page, then an "Allow access?" page. Tell the user to come back and repeat their request afterwards.
 - **"Profile not found":** they're connected but haven't set up a profile. Run the onboarding skill, which saves the profile with `save_profile`.
 - **A profile came back:** use it for the whole conversation. Don't ask for anything it already contains.

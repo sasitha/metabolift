@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/<GITHUB_USER>/metabolift/contract/profile.schema.json",
+  "$id": "https://github.com/sasitha/metabolift/contract/profile.schema.json",
   "title": "metabolift profile (wire format)",
   "description": "The profile as exchanged with the metabolift backend (camelCase JSON). The plugin's local profile.md uses snake_case and its own goal, experience and sex values; scripts/profile_io.py converts between the two. Every field is optional because onboarding steps can be skipped. Safety rules derived from these fields are in contract/README.md and contract/profile-cases.json.",
   "type": "object",

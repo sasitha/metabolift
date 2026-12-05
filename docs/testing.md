@@ -6,9 +6,9 @@
 python3 -m unittest discover -s tests -v
 ```
 
-About 100 tests covering:
+About 115 tests covering:
 - the calculators, including every safety guard
-- the profile parser and lookup order
+- profile conversion between the app (camelCase) and the scripts, and the shared contract cases
 - recipe data integrity (schema, kcal consistency, the generated library in sync)
 - manifests and skill frontmatter (portable keys, description length, links resolve)
 - eval suite structure
@@ -33,7 +33,7 @@ python3 tools/build_skills.py --check
 claude plugin validate --strict .
 ```
 
-Expect `✔ Validation passed`. Directory-listing warnings about the `<GITHUB_USER>` placeholder URLs go away once you replace the placeholder.
+Expect `✔ Validation passed`.
 
 ## 3. Load it locally
 

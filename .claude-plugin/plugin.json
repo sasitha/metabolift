@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "description": "Evidence-based strength and nutrition coach for your metabolift account. Sign in once, then plan blood-sugar-aware, heart-healthy meals, workouts and check-ins with Claude and save them to the app.",
   "author": {
-    "name": "<GITHUB_USER>",
-    "url": "https://github.com/<GITHUB_USER>"
+    "name": "Sasitha Madushanka",
+    "url": "https://github.com/sasitha"
   },
-  "homepage": "https://github.com/<GITHUB_USER>/metabolift",
-  "repository": "https://github.com/<GITHUB_USER>/metabolift",
+  "homepage": "https://github.com/sasitha/metabolift",
+  "repository": "https://github.com/sasitha/metabolift",
   "license": "MIT",
   "keywords": [
     "blood-sugar",
@@ -21,5 +21,5 @@
     "nutrition",
     "strength-training"
   ],
-  "privacyPolicyUrl": "https://github.com/<GITHUB_USER>/metabolift#privacy"
+  "privacyPolicyUrl": "https://github.com/sasitha/metabolift#privacy"
 }

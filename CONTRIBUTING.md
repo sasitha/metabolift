@@ -5,7 +5,7 @@ Thanks for helping. metabolift gives health-adjacent guidance, so correctness an
 ## Setup
 
 ```bash
-git clone https://github.com/<GITHUB_USER>/metabolift && cd metabolift
+git clone https://github.com/sasitha/metabolift && cd metabolift
 python3 -m unittest discover -s tests -v   # Python 3.10+, no dependencies
 claude --plugin-dir .                       # load the plugin from source; /reload-plugins after edits
 claude plugin validate --strict .

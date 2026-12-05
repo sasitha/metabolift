@@ -2,10 +2,10 @@
 
 <h1 align="center">metabolift</h1>
 
-<p align="center"><b>A Claude Code plugin that coaches strength training and nutrition, with every recommendation blood-sugar-aware and heart-healthy.</b></p>
+<p align="center"><b>A Claude plugin (Claude app, claude.ai and Claude Code) that coaches strength training and nutrition, with every recommendation blood-sugar-aware and heart-healthy.</b></p>
 
 <p align="center">
-  <a href="https://github.com/<GITHUB_USER>/metabolift/actions/workflows/ci.yml"><img src="https://github.com/<GITHUB_USER>/metabolift/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/sasitha/metabolift/actions/workflows/ci.yml"><img src="https://github.com/sasitha/metabolift/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/version-0.1.0-blue.svg" alt="version 0.1.0">
   <img src="https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-informational.svg" alt="Python 3.10+, stdlib only">
@@ -24,16 +24,22 @@ Most fitness tools optimise for "gains". Many people with desk jobs want to get 
 
 metabolift builds those defaults into every meal plan, program and check-in. It personalises them from the profile in your metabolift account, and saves your plans back there. It is careful in the cases that need care: glucose-lowering medication, heart symptoms, kidney disease, pregnancy, under-18s, and a history of disordered eating.
 
+## What is metabolift?
+
+metabolift is a web app for meal planning, groceries and pantry, strength training and progress check-ins, shared with your household where that helps. This plugin lets Claude work with your metabolift account: it reads your profile, then plans with you and saves what you agree to back to the app.
+
+> **Preview.** The plugin currently connects to the metabolift **preview** service at [app.staging.metabolift.sasitha.dev](https://app.staging.metabolift.sasitha.dev). Preview data may be reset without notice, so don't rely on it as your only record. The plugin will move to the production service when it launches.
+
 ## Install
 
-metabolift works in the Claude app (chat and Cowork), on claude.ai and in Claude Code. You need a metabolift account.
+metabolift works in the Claude app (chat and Cowork), on claude.ai and in Claude Code. You need a metabolift account: [sign up here](https://app.staging.metabolift.sasitha.dev) first.
 
-**Claude app or claude.ai:** Customize → Plugins → Add → **Add marketplace**, enter `<GITHUB_USER>/metabolift`, then add **metabolift**. Or choose **Upload plugin** and upload `metabolift.zip` from a release.
+**Claude app or claude.ai:** download `metabolift.zip` from the [latest release](https://github.com/sasitha/metabolift/releases), then Customize → Plugins → Add → **Upload plugin** and choose the zip. If your app offers **Add marketplace**, you can enter `sasitha/metabolift` there instead.
 
 **Claude Code:**
 
 ```
-/plugin marketplace add <GITHUB_USER>/metabolift
+/plugin marketplace add sasitha/metabolift
 /plugin install metabolift@metabolift
 ```
 
@@ -44,7 +50,7 @@ The plugin works from your metabolift account, so connect it once:
 - **Claude app / claude.ai:** Customize → Plugins → metabolift → **Connectors** → **Connect**.
 - **Claude Code:** run `/mcp`, pick **plugin:metabolift:metabolift**, then **Authenticate**.
 
-Your browser opens the metabolift sign-in page, then asks you to allow access. No account yet? Sign up in the metabolift app first. If you ask for something before connecting, the plugin tells you how.
+Your browser opens the metabolift sign-in page, then asks you to allow access. No account yet? [Sign up in the metabolift app](https://app.staging.metabolift.sasitha.dev) first. If you ask for something before connecting, the plugin tells you how.
 
 ## Quick start
 
@@ -142,11 +148,15 @@ More in [docs/architecture.md](docs/architecture.md).
 
 ## Privacy
 
-- Your profile, plans, program and check-ins live in your metabolift account. The plugin reads and writes them only after you connect, and writes only what you agree to.
-- Sign-in uses OAuth: Claude never sees your password, and you can disconnect at any time (Connectors in the Claude app, or `/mcp` in Claude Code).
-- What you discuss with Claude is covered by your Claude account's data settings.
-- In number-free mode (under 18, or turned on in your health settings) the server sends no calorie, macro, body-weight, waist or lab numbers at all.
-- The plugin has no telemetry. Its only network connection is to the metabolift server.
+- **Where your data lives.** Your profile, plans, program and check-ins live in your metabolift account on the metabolift server. The plugin itself stores nothing: calculators work on temporary scratch files in `/tmp/metabolift/` during a conversation.
+- **What the plugin sends.** Only what you agree to save: a profile you set up, a committed meal plan, an agreed program, recipes or exercises you ask to keep, and weigh-ins or check-ins you give it. This can include health information you choose to enter, such as medication flags, fasting glucose or HbA1c.
+- **Shared with your household (wellness circle).** Meal plans, grocery lists, the pantry and recipes are shared with everyone in your circle, so anything Claude saves there is visible to them. Your profile, training, weights and check-ins stay yours. When planning for a circle, Claude sees each member's first name, portion, diet, allergies, exclusions, cuisines and planning needs such as "steady carbs", but never their body numbers or health details.
+- **Sign-in** uses OAuth: Claude never sees your password, and you can disconnect at any time (Connectors in the Claude app, or `/mcp` in Claude Code).
+- **Your Claude conversations** are covered by your Claude account's data settings.
+- **Number-free mode** (under 18, or turned on in your health settings): the server sends no calorie, macro, body-weight, waist or lab numbers at all.
+- **No telemetry.** The plugin's only network connection is to the metabolift server.
+
+A full privacy policy for the metabolift service (retention, deletion and where data is hosted) will be published before launch.
 
 ## Safety
 

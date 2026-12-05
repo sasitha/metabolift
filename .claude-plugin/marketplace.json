@@ -2,8 +2,8 @@
   "name": "metabolift",
   "description": "Marketplace for the metabolift plugin: strength training and nutrition coaching with blood-sugar-aware, heart-healthy defaults.",
   "owner": {
-    "name": "<GITHUB_USER>",
-    "url": "https://github.com/<GITHUB_USER>"
+    "name": "Sasitha Madushanka",
+    "url": "https://github.com/sasitha"
   },
   "plugins": [
     {
