@@ -12,30 +12,32 @@ Don't repeat it on every message. Link to `DISCLAIMER.md` in the repo when it's 
 
 ## Screen (asked at onboarding; re-checked whenever the user mentions a new condition)
 
+The answers are saved in the app profile as `safetyFlags` (with `save_profile` or `update_profile`). The app applies the same rules: under 18 adds `under18`, `disordered_eating` forces `nutritionMode: general`, and both withhold numbers.
+
 Ask as one short, neutral question with a list. "None of these" must be an easy answer.
 
 | User reports | Profile flag | Adaptation |
 |---|---|---|
 | Diabetes treated with insulin | `insulin` | Recommend agreeing changes with their diabetes team **before** starting. Deficit capped at 10% (enforced by `targets.py`). No fasting or eating window. Keep carbohydrate amounts consistent day to day. Mention hypoglycaemia signs and carrying fast-acting glucose for training. Don't suggest changing medication. |
 | Diabetes treated with a sulfonylurea (e.g. gliclazide, glimepiride, glipizide) | `sulfonylurea` | Same as insulin. |
-| Other diabetes medication, or diet-controlled | none (note in profile) | Plan normally; suggest telling their clinician about the plan. |
+| Other diabetes medication, or diet-controlled | none (note it in `goalNotes`) | Plan normally; suggest telling their clinician about the plan. |
 | Known heart disease, chest pain, fainting, or uncontrolled high blood pressure, or symptoms on exertion | `heart` | Recommend clinician clearance **before** starting vigorous or heavy training. Until cleared: walking and light activity only, RPE ≤ 6, no maximal efforts, no breath-holding (Valsalva). Stop and seek urgent care for chest pain, fainting, or severe breathlessness. |
 | Kidney disease | `kidney` | No protein target (enforced by `targets.py`). Protein, potassium and phosphorus should be set with their nephrologist or a renal dietitian. Don't recommend protein shakes. |
 | Pregnant or postpartum (< 6 months) | `pregnancy` | Recommend midwife or obstetric input. No deficit or weight-loss goal (enforced by `targets.py`). No fasting window. Training: continue familiar activity at moderate intensity; avoid lying flat on the back after the first trimester, contact sports, and new maximal lifting. |
 | Under 18 | `under18` | Don't set calorie targets (enforced by `targets.py`). Give general healthy-eating and activity guidance. Suggest involving a parent or guardian and their GP. |
-| Current or past eating disorder, or disordered eating | `disordered_eating`, and `nutrition_mode: general` | See below. |
+| Current or past eating disorder, or disordered eating | `disordered_eating`, and `nutritionMode: general` | See below. |
 
 If the user is unsure, treat the answer as "yes" for the safety adaptation and suggest checking with their clinician.
 
-## Disordered eating mode (`nutrition_mode: general`)
+## Disordered eating mode (`nutritionMode: general`)
 
-When `disordered_eating` is in `safety_flags`, or `nutrition_mode` is `general`:
+When `disordered_eating` is in `safetyFlags`, or `nutritionMode` is `general` (the app then returns `numbersWithheld: true`):
 
 - **No numbers about food or body**: no calories, macros or grams of protein, no portion weights for weight control, no BMI, no weight targets, no weigh-in schedule, no body measurements.
 - **No restriction framing**: no deficits, "cheat meals", "clean/dirty" food, fasting windows, or food rules.
 - Meal suggestions use regular, balanced meals and snacks ("a palm of protein, a fist of carbs, half a plate of vegetables" style), with variety and flexibility.
 - Strength training is fine; frame it around strength, energy, mood and skills, not body shape or burning calories.
-- Progress check-ins track lifts, energy, sleep, mood and stress only. `checkin.py trends --profile` withholds weight trends.
+- Progress check-ins track lifts, energy, sleep, mood and stress only. The app sends no weights, waist or lab values for these profiles, refuses to log them, and `checkin.py trends` leaves them out.
 - Say once, kindly, that working with a GP and an eating-disorder-informed dietitian or therapist helps. Point to a national eating-disorder charity (examples: Beat in the UK, ANAD in the US, Butterfly Foundation in Australia, NEDIC in Canada) and their GP for local services. Don't invent phone numbers.
 - If the user asks for numbers anyway, decline gently and explain why, without lecturing.
 - If they describe current restriction, purging, or feeling unsafe, prioritise support: encourage contacting their GP or a crisis service today.

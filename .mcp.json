@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "metabolift": {
+      "type": "http",
+      "url": "https://api.staging.metabolift.sasitha.dev/mcp"
+    }
+  }
+}

@@ -2,16 +2,20 @@
   "name": "metabolift",
   "description": "Marketplace for the metabolift plugin: strength training and nutrition coaching with blood-sugar-aware, heart-healthy defaults.",
   "owner": {
-    "name": "<GITHUB_USER>",
-    "url": "https://github.com/<GITHUB_USER>"
+    "name": "Sasitha Madushanka",
+    "url": "https://github.com/sasitha"
   },
   "plugins": [
     {
       "name": "metabolift",
       "source": "./",
-      "description": "Evidence-based strength and nutrition coach with blood-sugar-aware, heart-healthy recommendations.",
+      "description": "Strength and nutrition coach for your metabolift account: blood-sugar-aware, heart-healthy meal plans, workouts and check-ins, saved to the app.",
       "category": "health",
-      "tags": ["fitness", "nutrition", "metabolic-health"]
+      "tags": [
+        "fitness",
+        "nutrition",
+        "metabolic-health"
+      ]
     }
   ]
 }

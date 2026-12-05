@@ -2,8 +2,7 @@
 """Daily nutrition targets: BMR, TDEE, calories for a goal, protein, fat, fibre.
 
 Usage:
-  python3 targets.py --profile                 # auto-find ./.metabolift or ~/.metabolift profile
-  python3 targets.py --profile path/to/profile.md --json
+  python3 targets.py --app-profile /tmp/metabolift/profile.json --json   # get_profile result
   python3 targets.py --age 45 --sex female --height-cm 165 --weight-kg 68 \
                      --activity light --goal recomp
 
@@ -13,7 +12,7 @@ guidance instead; the message on stderr says why).
 Formulas (shown so a skill can explain them when the script can't run):
   BMR (Mifflin-St Jeor): 10*kg + 6.25*cm - 5*age + 5 (male) / -161 (female)
   TDEE = BMR * activity factor (1.2 / 1.375 / 1.55 / 1.725 / 1.9)
-  Goal: cut -20%, recomp -5%, maintain 0%, lean_bulk +10%
+  Goal: cut -20%, recomp -5%, maintain and healthy 0%, lean_bulk +10%
   Protein 1.6-2.2 g/kg (ISSN); fibre max(25 g, 14 g per 1000 kcal);
   fat floor max(0.6 g/kg, 20% kcal); saturated fat < 10% kcal (WHO)
 """
@@ -36,7 +35,7 @@ ACTIVITY = {
     "active": 1.725,
     "very_active": 1.9,
 }
-GOAL_ADJUST = {"cut": -0.20, "recomp": -0.05, "maintain": 0.0, "lean_bulk": 0.10}
+GOAL_ADJUST = {"cut": -0.20, "recomp": -0.05, "maintain": 0.0, "healthy": 0.0, "lean_bulk": 0.10}
 GLUCOSE_LOWERING_MEDS = ("insulin", "sulfonylurea")
 MAX_DEFICIT_ON_GLUCOSE_MEDS = -0.10
 KCAL_FLOOR = {"male": 1500, "female": 1200, None: 1350}
@@ -252,7 +251,7 @@ def to_markdown(t: Dict[str, Any], imperial: bool = False) -> str:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="metabolift nutrition targets",
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    p.add_argument("--profile", nargs="?", const="auto", help="profile path, or no value to auto-find")
+    p.add_argument("--app-profile", metavar="FILE", help="get_profile result saved as JSON (the user's app profile)")
     p.add_argument("--age", type=int)
     p.add_argument("--sex")
     p.add_argument("--height-cm", type=float)
@@ -270,20 +269,19 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.profile:
-            path = profile_io.find_profile() if args.profile == "auto" else Path(args.profile)
-            if not path or not Path(path).is_file():
-                print("error: no profile found (looked in ./.metabolift and ~/.metabolift). "
-                      "Run /metabolift:onboarding or pass the values directly.", file=sys.stderr)
-                return 2
-            prof = profile_io.load_profile(path)
+        if args.app_profile:
+            app = profile_io.load_app_profile(Path(args.app_profile))
+            if app["numbers_withheld"]:
+                raise SafetyBlock("Numbers are switched off for this profile (under 18, or number-free mode). "
+                                  "Give general, supportive guidance only.")
+            prof = app["profile"]
             imperial = args.imperial or str(prof.get("units", "")).lower() == "imperial"
             result = from_profile(prof)
         else:
             height = args.height_cm or (units.parse_height(args.height) if args.height else None)
             weight = args.weight_kg or (units.lb_to_kg(args.weight_lb) if args.weight_lb else None)
             if args.age is None or height is None or weight is None:
-                print("error: need --profile, or --age, --height-cm/--height and --weight-kg/--weight-lb",
+                print("error: need --app-profile, or --age, --height-cm/--height and --weight-kg/--weight-lb",
                       file=sys.stderr)
                 return 2
             imperial = args.imperial
@@ -295,7 +293,7 @@ def main(argv=None) -> int:
     except SafetyBlock as exc:
         print(f"withheld: {exc}", file=sys.stderr)
         return 3
-    except ValueError as exc:
+    except (ValueError, FileNotFoundError) as exc:  # json.JSONDecodeError is a ValueError
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

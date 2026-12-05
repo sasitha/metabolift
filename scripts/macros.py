@@ -5,7 +5,7 @@ Commands:
   python3 macros.py list [--diet vegetarian] [--cuisine thai] [--meal breakfast]
                          [--batch] [--exclude peanut,shellfish]
   python3 macros.py show <recipe-id> [--servings 2]
-  python3 macros.py audit plan.json [--profile [PATH] | --targets targets.json] [--json]
+  python3 macros.py audit plan.json [--app-profile profile.json | --targets targets.json] [--json]
   python3 macros.py grocery plan.json
 
 plan.json:
@@ -32,7 +32,13 @@ sys.path.insert(0, str(HERE))
 import profile_io  # noqa: E402
 import targets as targets_mod  # noqa: E402
 
-RECIPES_PATH = HERE.parent / "skills" / "meal-planner" / "references" / "recipes.json"
+# The recipe data sits next to the script in a skill (skills/meal-planner/scripts -> ../references),
+# or under skills/ when run from the repo's scripts/ folder.
+_RECIPE_CANDIDATES = (
+    HERE.parent / "references" / "recipes.json",
+    HERE.parent / "skills" / "meal-planner" / "references" / "recipes.json",
+)
+RECIPES_PATH = next((c for c in _RECIPE_CANDIDATES if c.is_file()), _RECIPE_CANDIDATES[-1])
 FIELDS = ("protein", "carbs", "fat", "sat_fat", "fibre", "kcal")
 DIET_RANK = {"vegan": 0, "vegetarian": 1, "pescatarian": 2, "omnivore": 3}
 SECTIONS = OrderedDict([
@@ -213,11 +219,11 @@ def list_recipes(recipes: Dict[str, Dict[str, Any]], diet: Optional[str] = None,
 def _load_targets(args) -> Optional[Dict[str, Any]]:
     if args.targets:
         return json.loads(Path(args.targets).read_text(encoding="utf-8"))
-    if args.profile:
-        path = profile_io.find_profile() if args.profile == "auto" else Path(args.profile)
-        if not path or not Path(path).is_file():
-            raise ValueError("no profile found")
-        return targets_mod.from_profile(profile_io.load_profile(path))
+    if args.app_profile:
+        app = profile_io.load_app_profile(Path(args.app_profile))
+        if app["numbers_withheld"]:
+            raise targets_mod.SafetyBlock("Numbers are switched off for this profile: no macro audit.")
+        return targets_mod.from_profile(app["profile"])
     return None
 
 
@@ -240,7 +246,7 @@ def main(argv=None) -> int:
 
     pa = sub.add_parser("audit")
     pa.add_argument("plan")
-    pa.add_argument("--profile", nargs="?", const="auto")
+    pa.add_argument("--app-profile", metavar="FILE", help="get_profile result saved as JSON")
     pa.add_argument("--targets")
     pa.add_argument("--json", action="store_true")
 

@@ -134,10 +134,37 @@ class TestProfileAndCLI(unittest.TestCase):
         self.assertEqual(out, "")
         self.assertIn("under 18", err)
 
-    def test_cli_missing_profile(self):
-        code, _, err = run_cli(targets.main, ["--profile", "/nonexistent/profile.md"])
+    def test_cli_missing_profile_file(self):
+        code, _, err = run_cli(targets.main, ["--app-profile", "/nonexistent/profile.json"])
         self.assertEqual(code, 2)
-        self.assertIn("onboarding", err)
+
+    def test_cli_app_profile(self):
+        """A get_profile result, as the skills save it, gives the same numbers as direct values."""
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "profile.json"
+            path.write_text(json.dumps({
+                "profile": {"age": 40, "sex": "m", "heightCm": 182, "weightKg": 84, "goal": "recomp",
+                            "activityLevel": "light"},
+                "targets": {"calories": 2300}, "numbersWithheld": False,
+            }))
+            code, out, _ = run_cli(targets.main, ["--app-profile", str(path), "--json"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out)["bmr_kcal"], round(1782.5))
+            self.assertEqual(json.loads(out)["kcal"]["target"], 2330)
+
+    def test_cli_app_profile_withheld(self):
+        """The server's numbersWithheld wins, even if the profile alone would allow numbers."""
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "profile.json"
+            path.write_text(json.dumps({"profile": {"age": 30, "heightCm": 165}, "numbersWithheld": True}))
+            code, out, err = run_cli(targets.main, ["--app-profile", str(path)])
+            self.assertEqual(code, 3)
+            self.assertEqual(out, "")
+            self.assertIn("withheld", err)
 
 
 if __name__ == "__main__":

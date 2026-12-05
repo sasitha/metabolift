@@ -132,9 +132,9 @@ class TestCLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             plan = Path(tmp) / "plan.json"
             plan.write_text(json.dumps({"days": [GOOD_DAY]}))
-            prof = Path(tmp) / "profile.md"
-            prof.write_text("---\nage: 30\nheight_cm: 165\nweight_kg: 60\nnutrition_mode: general\n---\n")
-            code, out, _ = run_cli(macros.main, ["audit", str(plan), "--profile", str(prof)])
+            prof = Path(tmp) / "profile.json"
+            prof.write_text(json.dumps({"profile": {"age": 30, "heightCm": 165, "weightKg": 60, "nutritionMode": "general"}}))
+            code, out, _ = run_cli(macros.main, ["audit", str(plan), "--app-profile", str(prof)])
             self.assertEqual(code, 3)
             self.assertEqual(out, "")
 

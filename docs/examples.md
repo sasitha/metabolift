@@ -39,7 +39,7 @@ BMR 1330 kcal -> TDEE 1829 kcal -> goal -5%
 
 Optional: a 10-20 minute easy walk after lunch or dinner helps keep post-meal glucose steady.
 
-### Grocery list (excerpt, from `macros.py grocery`)
+### Grocery list (excerpt, offline fallback from `macros.py grocery`)
 
 **Proteins**
 - chicken breast: 150 g

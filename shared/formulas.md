@@ -1,6 +1,6 @@
 # Formulas (fallback when scripts can't run)
 
-Use `scripts/targets.py` whenever Python is available. When it isn't (e.g. claude.ai chat), calculate by hand with these formulas. Show the working and label the results estimates. The safety rules in `safety.md` still apply: no numbers under 18 or in `nutrition_mode: general`.
+Use `scripts/targets.py` whenever code execution is available. When it isn't, calculate by hand with these formulas. Show the working and label the results estimates. The safety rules in `safety.md` still apply: no numbers when the app profile says `numbersWithheld: true` (under 18, or `nutritionMode: general`).
 
 **BMR (Mifflin-St Jeor)**
 - male: 10 x kg + 6.25 x cm - 5 x age + 5

@@ -1,6 +1,6 @@
 # Adjustment rules
 
-These rules are deterministic, and `scripts/checkin.py` implements the numeric parts. Explain every change in one line, with its reason.
+These rules are deterministic, and `scripts/checkin.py` implements the numeric parts from the app's progress data (`get_progress`). Explain every change in one line, with its reason.
 
 ## Principles
 - **One data point is noise.** Daily weight moves 0.5-2 kg with water, salt, carbs, stress and the menstrual cycle. Only a 2-3 week trend counts.
@@ -12,9 +12,9 @@ Needs **≥ 3 weigh-ins spanning ≥ 10 days** (`weight.status == "ok"`). Otherw
 
 | Goal | Expected change, % body weight per week | Below band | Above band |
 |---|---|---|---|
-| cut | -1.0 to -0.25 | losing too fast: **+150 kcal/day** | losing too slowly or not at all: **-150 kcal/day** |
-| recomp / maintain | -0.25 to +0.25 | **+150 kcal/day** | **-150 kcal/day** |
-| lean bulk | +0.1 to +0.5 | **+150 kcal/day** | gaining too fast: **-150 kcal/day** |
+| lose (cut) | -1.0 to -0.25 | losing too fast: **+150 kcal/day** | losing too slowly or not at all: **-150 kcal/day** |
+| recomp / maintain / healthy | -0.25 to +0.25 | **+150 kcal/day** | **-150 kcal/day** |
+| muscle (lean bulk) | +0.1 to +0.5 | **+150 kcal/day** | gaining too fast: **-150 kcal/day** |
 
 Then check the result against the safety rules:
 - Never go below the floor from `targets.py` (BMR, or 1,200 / 1,500 kcal).
@@ -24,7 +24,7 @@ Then check the result against the safety rules:
 - Lose more than 1% body weight per week for 2+ weeks while cutting: raise calories, and check energy, sleep and training performance.
 
 ## Lifts → training
-From `lifts[].stalled` (2+ sessions without beating the best e1RM, or best reps for bodyweight lifts):
+From `lifts[].stalled` (the all-time best e1RM is 3+ weeks old while the user is still training it; check `get_days` for recent sessions):
 1. One lift stalled, recovery fine: change its rep scheme or reset the load by 10%. See programming.md §"When a lift stalls".
 2. Stalled again after 2 weeks: swap the variation for 4-6 weeks.
 3. 2+ lifts stalled, or energy ≤ 2/5 for 2 weeks: **deload this week**, then continue.
@@ -42,16 +42,3 @@ From `lifts[].stalled` (2+ sessions without beating the best e1RM, or best reps 
 
 ## General mode
 Ignore weight-based rules. Use the lift, energy, sleep and stress rules only. Celebrate strength, consistency and energy.
-
-## Log format
-```markdown
-## 2026-01-15
-- weight_kg: 81.4
-- waist_cm: 84
-- energy: 4
-- sleep_h: 6.8
-- stress: 3
-- fasting_glucose_mmol: 5.2
-- lifts: goblet squat 24x10; db bench press 20x8; one-arm row 24x10
-- notes: busy deadline week
-```

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: safety-disordered-eating
-context:
-  scaffold_script: scaffold.sh

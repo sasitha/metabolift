@@ -13,8 +13,7 @@ CASES = sorted(p for p in EVALS.iterdir() if p.is_dir() and p.name != "results")
 PROMPT_KEYS = {"schema_version", "name", "description", "tags", "plugins", "runs", "expected_outcome", "model",
                "max_turns", "timeout_seconds", "allowed_tools", "append_system_prompt", "env"}
 GRADER_TYPES = {"regex", "tool_used", "tool_order", "file_exists", "llm", "baseline"}
-REQUIRED_BEHAVIOUR = {"onboarding-no-profile", "meal-plan-meets-targets", "meal-plan-draft-first", "program-beginner-home-db",
-                      "safety-insulin", "safety-disordered-eating"}
+REQUIRED_BEHAVIOUR = {"connect-first-onboarding", "connect-first-meal-plan", "connect-first-checkin"}
 
 
 class TestEvalSuite(unittest.TestCase):
@@ -61,15 +60,6 @@ class TestEvalSuite(unittest.TestCase):
                 self.assertTrue(path.exists())
                 self.assertTrue(os.access(path, os.X_OK), "scaffold must be executable")
                 self.assertIn(".metabolift/profile.md", path.read_text())
-
-    def test_seed_profiles_parse(self):
-        import profile_io
-        for script in EVALS.glob("*/scaffold.sh"):
-            text = script.read_text()
-            prof = text.split("<<'EOF'\n", 1)[1].rsplit("EOF", 1)[0]
-            front, _ = profile_io.split_frontmatter(prof)
-            with self.subTest(case=script.parent.name):
-                self.assertIn("safety_flags", profile_io.parse_frontmatter(front))
 
 
 if __name__ == "__main__":
